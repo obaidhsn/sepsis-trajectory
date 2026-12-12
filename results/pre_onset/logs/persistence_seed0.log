@@ -1,0 +1,5 @@
+clipped 211,773 input values outside the training range
+pre-onset protocol: excluded 10,365 hours at/after onset (all splits)
+persistence: 0 trainable parameters on mps
+onset buckets in training windows [12785, 6703, 6606, 117858] -> weights [2.81, 5.37, 5.45, 0.31]
+done in 40s -> results/pre_onset/persistence/seed0

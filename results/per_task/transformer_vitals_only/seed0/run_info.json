@@ -1,0 +1,35 @@
+{
+  "experiment": "transformer_vitals_only",
+  "seed": 0,
+  "config_file": "configs/experiments/transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task",
+    "train.tasks=[vitals]"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/transformer.yaml --seed 0 --name transformer_vitals_only --override paths.results_dir=results/per_task train.tasks=[vitals]",
+  "started_utc": "2026-12-10T00:10:16+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15327,
+    5448,
+    5920,
+    117257
+  ],
+  "n_params": 154698,
+  "best_epoch": 7,
+  "epochs_run": 12,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "vitals": 7
+  },
+  "monitor": "val_vitals_mae",
+  "best_val_monitor": 0.49010345339775085,
+  "train_seconds": 735.5,
+  "total_seconds": 840.2,
+  "finished_utc": "2026-12-10T00:24:16+00:00"
+}

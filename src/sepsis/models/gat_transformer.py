@@ -10,7 +10,7 @@ projected to `hidden_dim` and summed with a learned node-identity embedding.
 import torch
 from torch import nn
 
-from .gat import DenseGATLayer
+from .gat import DenseGATLayer, DenseGATv2Layer
 from .heads import MultiTaskHeads, window_features
 from .transformer import TemporalEncoder
 
@@ -18,14 +18,15 @@ from .transformer import TemporalEncoder
 class GATTransformer(nn.Module):
     def __init__(self, n_vars: int, n_features: int, n_static: int, lookback: int, horizon: int,
                  n_vitals: int, n_onset: int, adjacency, hidden_dim: int = 64, n_layers: int = 2,
-                 n_heads: int = 4, gat_layers: int = 2, gat_heads: int = 4, dropout: float = 0.1,
+                 n_heads: int = 4, gat_layers: int = 2, gat_heads: int = 4, dropout: float = 0.1, gat_version: int = 1,
                  tasks=("vitals", "risk", "onset"), **_):
         super().__init__()
         self.temporal = TemporalEncoder(n_features, lookback, hidden_dim, n_layers, n_heads, dropout)
         self.node_in = nn.Linear(3 * lookback, hidden_dim)
         self.node_emb = nn.Parameter(torch.randn(n_vars, hidden_dim) * 0.02)
         self.gat = nn.ModuleList(
-            DenseGATLayer(hidden_dim, hidden_dim, gat_heads, dropout) for _ in range(gat_layers)
+            (DenseGATv2Layer if gat_version == 2 else DenseGATLayer)(hidden_dim, hidden_dim, gat_heads, dropout)
+            for _ in range(gat_layers)
         )
         self.act = nn.ELU()
         self.register_buffer("adj", torch.as_tensor(adjacency, dtype=torch.float32))

@@ -22,10 +22,11 @@ import yaml
 
 from sepsis.config import load_config
 from sepsis.constants import DYNAMIC, VITALS
-from sepsis.data.dataset import PatientSequenceDataset, SepsisWindowDataset
+from sepsis.data.dataset import PatientSequenceDataset, SepsisWindowDataset, apply_pre_onset_cut
 from sepsis.data.preprocess import load_processed
 from sepsis.evaluation import (evaluate_predictions, select_threshold_fixed_fa,
                                select_threshold_utility)
+from sepsis.evaluation.metrics import apply_platt, calibration_metrics, fit_platt
 from sepsis.graphs import build_adjacency
 from sepsis.models import build_model, count_parameters
 from sepsis.data.targets import onset_bucket
@@ -94,10 +95,31 @@ def main():
             np.clip(rec["x"], lo, hi, out=rec["x"])
         run_info["inputs_clipped_to_train_range"] = n_clipped
         print(f"clipped {n_clipped:,} input values outside the training range")
+    # Input ablations: zero an input block for every patient. Shapes (and so parameter counts) are
+    # unchanged; the model just receives no information in that block. Targets come from y_raw/label,
+    # so they are unaffected.
+    ablated = [k for k, flag in (("mask", "use_mask"), ("delta_n", "use_delta"), ("s", "use_static"))
+               if not d.get(flag, True)]
+    for rec in patients.values():
+        for k in ablated:
+            rec[k] = np.zeros_like(rec[k])
+    if ablated:
+        run_info["ablated_inputs"] = ablated
+        print(f"input ablation: zeroed {ablated}")
+    if d.get("pre_onset_only", False):
+        # Pre-onset protocol: septic stays are cut at onset for prediction. Every window (train, val,
+        # test; every task) ends at an hour t < t_sepsis, so no input from onset onwards is ever seen.
+        # Risk at hour t is then "onset within the next 6 h" (SepsisLabel = 1 from t_sepsis - 6), and
+        # time-to-onset is 1-6 / 6-12 / 12-24 / >24 h or never.
+        dropped = apply_pre_onset_cut(patients)
+        run_info["pre_onset_only"] = True
+        run_info["hours_at_or_after_onset_excluded"] = int(dropped)
+        print(f"pre-onset protocol: excluded {dropped:,} hours at/after onset (all splits)")
     adjacency = None
     if cfg["model"]["name"] == "gat_transformer":
-        adjacency = build_adjacency(cfg["model"].get("graph", "learned"),
-                                    [patients[p] for p in splits["train"]])
+        kind = cfg["model"].get("graph", "learned")
+        kw = {"seed": cfg["model"].get("graph_seed", seed)} if kind == "random" else {}  # new graph per seed
+        adjacency = build_adjacency(kind, [patients[p] for p in splits["train"]], **kw)
         np.save(out_dir / "adjacency.npy", adjacency)
 
     model = build_model(cfg, adjacency)
@@ -144,13 +166,28 @@ def main():
         }
     save_json(thresholds, out_dir / "thresholds.json")
 
+    # Calibration: Platt scaling (logistic regression on the logit) fitted on Hospital A validation
+    # only, then applied unchanged to test_A and test_B. Raw and recalibrated calibration are both
+    # reported; recalibration is monotone, so AUROC/AUPRC and alarm rankings do not change.
+    platt = fit_platt(preds["val"]["y_risk"], preds["val"]["pred_risk"]) if "pred_risk" in preds["val"] else None
+    if platt:
+        thresholds["platt"] = platt
+        save_json(thresholds, out_dir / "thresholds.json")
+
     norm = load_json(Path(cfg["paths"]["processed_dir"]) / "normalizer.json")
     vital_std = np.asarray(norm["dyn_std"])[[DYNAMIC.index(v) for v in VITALS]]
     metrics = {"n_params": n_params}
     for s, p in preds.items():
         t_sep = np.array([patients[pid]["t_sepsis"] for pid in seq[s].ids])
-        metrics[s] = evaluate_predictions(p, thresholds, vital_std, t_sep)
-        np.savez_compressed(out_dir / f"predictions_{s}.npz", **p)
+        metrics[s] = evaluate_predictions(p, {k: v for k, v in thresholds.items() if k != "platt"},
+                                          vital_std, t_sep)
+        if platt:
+            metrics[s]["risk_recalibrated"] = calibration_metrics(p["y_risk"], apply_platt(p["pred_risk"], platt))
+        # Saved compactly (metrics above use full precision): test_B alone is ~145 MB in float32.
+        compact = {"y_vitals": np.float16, "pred_vitals": np.float16, "pred_onset": np.float16,
+                   "y_vitals_mask": np.uint8, "y_onset": np.int8, "hour": np.int16, "patient": np.int32}
+        np.savez_compressed(out_dir / f"predictions_{s}.npz",
+                            **{k: v.astype(compact[k]) if k in compact else v for k, v in p.items()})
     save_json(metrics, out_dir / "metrics.json")
 
     run_info.update(n_params=n_params, best_epoch=history["best_epoch"], epochs_run=history["epochs_run"],

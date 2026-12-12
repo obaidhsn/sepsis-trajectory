@@ -21,6 +21,32 @@ python scripts/summarize.py --split test_A
 python scripts/compare.py results/gat_transformer/seed0 results/transformer/seed0
 ```
 
+## Pre-onset protocol queue (2026-12-10, current, `results/pre_onset/`)
+
+Course-staff requests: no post-onset data in any prediction (risk and time-to-onset defined on pre-onset
+windows only, see methodology.md), temporal vs graph models over several seeds, calibration on the held-out
+hospital as well as accuracy.
+
+```bash
+bash scripts/supervise.sh        # 41 runs in scripts/jobs/pre_onset.txt, 2 at a time, then run_analysis.sh
+python scripts/check_leakage.py  # structural + noise-perturbation leakage check
+```
+
+Order: transformer + 4 GAT graphs × 3 seeds → baselines → random graph / GATv2 × 3 seeds → ablations (seed 0).
+
+## Queue (2026-12-10, per-task protocol, `results/per_task/`), superseded
+
+```bash
+bash scripts/run_queue.sh        # jobs in scripts/jobs/next.txt, 2 at a time, resumable; progress in results/per_task/logs/queue.log
+bash scripts/run_analysis.sh     # summary tables, paired bootstrap vs transformer, GAT attention analysis (test_A + test_B)
+```
+
+- Seeds 1–2 for transformer and the three GAT graphs; seeds 0–2 for `gat_none`.
+- Single-task (risk only / vitals only), lookback 12 / 48 h, and input ablations (`data.use_mask`, `data.use_delta`,
+  `data.use_static` = false zero that input block) for transformer and gat_transformer, seed 0.
+- `scripts/attention_analysis.py`: mean GAT attention (pre-onset vs non-septic), row entropy, alignment with the
+  clinical prior, correlation with observation rate, graph-branch mean-ablation, seed stability.
+
 ## Results log
 
 Add a row for every run you want to keep. Paste numbers from `results/<name>/seed<k>/metrics.json`.

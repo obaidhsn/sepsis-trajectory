@@ -1,0 +1,17 @@
+clipped 211,773 input values outside the training range
+transformer_vitals_only: 154,698 trainable parameters on mps
+onset buckets in training windows [15327, 5448, 5920, 117257] -> weights [2.35, 6.61, 6.08, 0.31]
+epoch 1: loss=0.5541 val_vitals_mae=0.5078 best[vitals] (70s)
+epoch 2: loss=0.5219 val_vitals_mae=0.5029 best[vitals] (71s)
+epoch 3: loss=0.5169 val_vitals_mae=0.4947 best[vitals] (71s)
+epoch 4: loss=0.5145 val_vitals_mae=0.4953 best[-] (56s)
+epoch 5: loss=0.5122 val_vitals_mae=0.4924 best[vitals] (57s)
+epoch 6: loss=0.5100 val_vitals_mae=0.4942 best[-] (58s)
+epoch 7: loss=0.5083 val_vitals_mae=0.4901 best[vitals] (56s)
+epoch 8: loss=0.5084 val_vitals_mae=0.4984 best[-] (57s)
+epoch 9: loss=0.5069 val_vitals_mae=0.4905 best[-] (56s)
+epoch 10: loss=0.5068 val_vitals_mae=0.4908 best[-] (60s)
+epoch 11: loss=0.5056 val_vitals_mae=0.4899 best[-] (63s)
+epoch 12: loss=0.5055 val_vitals_mae=0.4896 best[-] (57s)
+early stopping: no task improved for 5 epochs
+done in 840s -> results/per_task/transformer_vitals_only/seed0

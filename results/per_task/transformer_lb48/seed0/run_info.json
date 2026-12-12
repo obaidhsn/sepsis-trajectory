@@ -1,0 +1,37 @@
+{
+  "experiment": "transformer_lb48",
+  "seed": 0,
+  "config_file": "configs/experiments/transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task",
+    "data.lookback=48"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/transformer.yaml --seed 0 --name transformer_lb48 --override paths.results_dir=results/per_task data.lookback=48",
+  "started_utc": "2026-12-10T05:30:41+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15327,
+    5448,
+    5920,
+    117257
+  ],
+  "n_params": 167303,
+  "best_epoch": 21,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 21,
+    "vitals": 26,
+    "onset": 23
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.06901964336918866,
+  "train_seconds": 2650.7,
+  "total_seconds": 2975.0,
+  "finished_utc": "2026-12-10T06:20:16+00:00"
+}

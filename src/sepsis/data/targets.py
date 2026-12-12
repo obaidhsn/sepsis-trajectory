@@ -9,7 +9,8 @@ from ..constants import DYNAMIC, VITALS
 VITAL_IDX = [DYNAMIC.index(v) for v in VITALS]
 
 # Time-to-onset buckets (hours until t_sepsis). Default edges give
-#   0: <=6 h (includes hours at/after onset, see docs/methodology.md "Open decisions")
+#   0: <=6 h. With data.pre_onset_only (default) hours at/after onset are never used, so this
+#      bucket is exactly 1-6 h before onset. Without it, hours at/after onset also land here.
 #   1: 6-12 h   2: 12-24 h   3: >24 h or never septic
 DEFAULT_ONSET_EDGES = (6, 12, 24)
 

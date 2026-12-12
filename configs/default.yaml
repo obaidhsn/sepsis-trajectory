@@ -4,7 +4,7 @@
 paths:
   raw_dir: data/raw
   processed_dir: data/processed
-  results_dir: results
+  results_dir: results/pre_onset
 
 data:
   lookback: 24            # hours of history per window (ablation: 12 / 24 / 48)
@@ -15,6 +15,11 @@ data:
   split_seed: 0           # fixed split; model seeds vary separately
   min_prelabel_hours: 6   # septic patients eligible for warning-time analysis
   clip_inputs: true       # clip normalised inputs to the training range (guards against data-entry errors)
+  pre_onset_only: true    # every window ends before sepsis onset (risk = onset within 6 h; no post-onset inputs).
+                          # false = the earlier protocol (results/per_task), which also used hours at/after onset
+  use_mask: true          # ablation: false zeroes the observation-mask inputs
+  use_delta: true         # ablation: false zeroes the time-since-measured inputs
+  use_static: true        # ablation: false zeroes the static/timeline inputs (Age, Gender, Unit, HospAdmTime, ICULOS)
 
 model:
   name: transformer

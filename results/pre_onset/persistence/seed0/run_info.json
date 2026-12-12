@@ -1,0 +1,34 @@
+{
+  "experiment": "persistence",
+  "seed": 0,
+  "config_file": "configs/experiments/persistence.yaml",
+  "overrides": [
+    "paths.results_dir=results/pre_onset"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/persistence.yaml --seed 0 --name persistence --override paths.results_dir=results/pre_onset",
+  "started_utc": "2026-12-10T13:15:07+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "pre_onset_only": true,
+  "hours_at_or_after_onset_excluded": 10365,
+  "onset_bucket_counts_train": [
+    12785,
+    6703,
+    6606,
+    117858
+  ],
+  "n_params": 0,
+  "best_epoch": 0,
+  "epochs_run": 0,
+  "selection": null,
+  "best_epoch_per_task": {},
+  "monitor": null,
+  "best_val_monitor": null,
+  "train_seconds": 1.9,
+  "total_seconds": 40.1,
+  "finished_utc": "2026-12-10T13:15:47+00:00"
+}

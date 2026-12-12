@@ -1,0 +1,76 @@
+2026-12-10 02:20:47 start gat_none seed 0
+2026-12-10 02:20:47 start transformer seed 1
+2026-12-10 02:45:57 done  transformer seed 1
+2026-12-10 02:45:57 start gat_transformer seed 1
+2026-12-10 02:51:10 done  gat_none seed 0
+2026-12-10 03:10:36 done  gat_transformer seed 1
+2026-12-10 03:10:56 skip  gat_none seed 0 (done)
+2026-12-10 03:10:56 skip  transformer seed 1 (done)
+2026-12-10 03:10:56 skip  gat_transformer seed 1 (done)
+2026-12-10 03:10:56 start gat_none seed 1
+2026-12-10 03:10:56 start gat_clinical_prior seed 1
+2026-12-10 03:33:46 done  gat_none seed 1
+2026-12-10 03:33:46 start gat_correlation seed 1
+2026-12-10 03:37:42 done  gat_clinical_prior seed 1
+2026-12-10 03:37:42 start transformer seed 2
+2026-12-10 04:04:17 done  gat_correlation seed 1
+2026-12-10 04:04:17 start gat_transformer seed 2
+2026-12-10 04:05:57 done  transformer seed 2
+2026-12-10 04:05:57 start gat_none seed 2
+2026-12-10 04:20:16 done  gat_transformer seed 2
+2026-12-10 04:20:16 start gat_clinical_prior seed 2
+2026-12-10 04:39:10 done  gat_none seed 2
+2026-12-10 04:39:10 start gat_correlation seed 2
+2026-12-10 04:53:18 done  gat_clinical_prior seed 2
+2026-12-10 04:53:18 start transformer_risk_only seed 0
+2026-12-10 05:00:23 done  transformer_risk_only seed 0
+2026-12-10 05:00:23 start gat_transformer_risk_only seed 0
+2026-12-10 05:10:12 done  gat_transformer_risk_only seed 0
+2026-12-10 05:10:12 start transformer_vitals_only seed 0
+2026-12-10 05:14:19 done  gat_correlation seed 2
+2026-12-10 05:14:19 start gat_transformer_vitals_only seed 0
+2026-12-10 05:24:17 done  transformer_vitals_only seed 0
+2026-12-10 05:24:17 start transformer_lb12 seed 0
+2026-12-10 10:07:50 skip  gat_none seed 0 (done)
+2026-12-10 10:07:50 skip  transformer seed 1 (done)
+2026-12-10 10:07:50 skip  gat_none seed 1 (done)
+2026-12-10 10:07:50 skip  gat_transformer seed 1 (done)
+2026-12-10 10:07:50 skip  gat_clinical_prior seed 1 (done)
+2026-12-10 10:07:50 skip  gat_correlation seed 1 (done)
+2026-12-10 10:07:50 skip  transformer seed 2 (done)
+2026-12-10 10:07:50 skip  gat_transformer seed 2 (done)
+2026-12-10 10:07:50 skip  gat_clinical_prior seed 2 (done)
+2026-12-10 10:07:50 skip  gat_none seed 2 (done)
+2026-12-10 10:07:50 skip  gat_correlation seed 2 (done)
+2026-12-10 10:07:50 skip  transformer_risk_only seed 0 (done)
+2026-12-10 10:07:50 skip  transformer_vitals_only seed 0 (done)
+2026-12-10 10:07:50 skip  gat_transformer_risk_only seed 0 (done)
+2026-12-10 10:07:50 start transformer_lb12 seed 0
+2026-12-10 10:07:50 start gat_transformer_vitals_only seed 0
+2026-12-10 10:22:47 done  gat_transformer_vitals_only seed 0
+2026-12-10 10:22:47 start gat_transformer_lb12 seed 0
+2026-12-10 10:30:37 done  transformer_lb12 seed 0
+2026-12-10 10:30:37 start transformer_lb48 seed 0
+2026-12-10 10:58:07 done  gat_transformer_lb12 seed 0
+2026-12-10 10:58:07 start gat_transformer_lb48 seed 0
+2026-12-10 11:20:17 done  transformer_lb48 seed 0
+2026-12-10 11:20:17 start transformer_nomask seed 0
+2026-12-10 11:50:12 done  gat_transformer_lb48 seed 0
+2026-12-10 11:50:12 start gat_transformer_nomask seed 0
+2026-12-10 11:50:52 done  transformer_nomask seed 0
+2026-12-10 11:50:52 start transformer_nodelta seed 0
+2026-12-10 12:16:21 done  transformer_nodelta seed 0
+2026-12-10 12:16:21 start gat_transformer_nodelta seed 0
+2026-12-10 12:24:14 done  gat_transformer_nomask seed 0
+2026-12-10 12:24:14 start transformer_nostatic seed 0
+2026-12-10 12:43:08 done  transformer_nostatic seed 0
+2026-12-10 12:43:08 start gat_transformer_nostatic seed 0
+2026-12-10 12:44:11 done  gat_transformer_nodelta seed 0
+2026-12-10 12:44:11 start gatv2 seed 0
+2026-12-10 13:13:07 done  gat_transformer_nostatic seed 0
+2026-12-10 13:13:07 start gat_random seed 0
+2026-12-10 13:46:27 done  gat_random seed 0
+2026-12-10 13:46:27 start gatv2 seed 1
+2026-12-10 14:21:43 FAIL  gatv2 seed 1 (see logs/gatv2_seed1.log)
+2026-12-10 14:21:46 STOPPED old-protocol queue (gatv2 s1 killed, gat_random s1-2 / gatv2 s2 not run): superseded by pre-onset protocol in results/pre_onset
+2026-12-10 14:30:00 done  gatv2 seed 0

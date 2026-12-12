@@ -1,0 +1,50 @@
+{
+  "hours_at_or_after_onset_excluded": 10365,
+  "splits": {
+    "train": {
+      "windows": 549464,
+      "positive_windows": 7518,
+      "septic_patients": 1253,
+      "max_window_end_minus_onset": -1,
+      "train_sampler_ok": true
+    },
+    "val": {
+      "windows": 115682,
+      "positive_windows": 1608,
+      "septic_patients": 268,
+      "max_window_end_minus_onset": -1
+    },
+    "test_A": {
+      "windows": 118673,
+      "positive_windows": 1614,
+      "septic_patients": 269,
+      "max_window_end_minus_onset": -1
+    },
+    "test_B": {
+      "windows": 758026,
+      "positive_windows": 6811,
+      "septic_patients": 1142,
+      "max_window_end_minus_onset": -1
+    }
+  },
+  "perturbation_test": {
+    "transformer": {
+      "patients": 150,
+      "windows": 7631,
+      "max_abs_change": {
+        "pred_risk": 0.0,
+        "pred_onset": 0.0,
+        "pred_vitals": 0.0
+      }
+    },
+    "gat_transformer": {
+      "patients": 150,
+      "windows": 7631,
+      "max_abs_change": {
+        "pred_risk": 0.0,
+        "pred_onset": 0.0,
+        "pred_vitals": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+clipped 211,773 input values outside the training range
+input ablation: zeroed ['s']
+gat_transformer_nostatic: 159,855 trainable parameters on mps
+onset buckets in training windows [15327, 5448, 5920, 117257] -> weights [2.35, 6.61, 6.08, 0.31]
+epoch 1: loss=2.3717 val_auprc=0.0581 val_vitals_mae=0.5672 val_onset_macro_f1=0.2570 best[risk, vitals, onset] (67s)
+epoch 2: loss=2.1308 val_auprc=0.0557 val_vitals_mae=0.5522 val_onset_macro_f1=0.2485 best[vitals] (71s)
+epoch 3: loss=1.9625 val_auprc=0.0551 val_vitals_mae=0.5413 val_onset_macro_f1=0.2405 best[vitals] (70s)
+epoch 4: loss=1.8225 val_auprc=0.0610 val_vitals_mae=0.5306 val_onset_macro_f1=0.2425 best[risk, vitals] (70s)
+epoch 5: loss=1.6928 val_auprc=0.0664 val_vitals_mae=0.5353 val_onset_macro_f1=0.2561 best[risk] (70s)
+epoch 6: loss=1.5902 val_auprc=0.0635 val_vitals_mae=0.5286 val_onset_macro_f1=0.2532 best[vitals] (69s)
+epoch 7: loss=1.5053 val_auprc=0.0576 val_vitals_mae=0.5285 val_onset_macro_f1=0.2397 best[-] (68s)
+epoch 8: loss=1.4238 val_auprc=0.0558 val_vitals_mae=0.5271 val_onset_macro_f1=0.2517 best[vitals] (65s)
+epoch 9: loss=1.3741 val_auprc=0.0588 val_vitals_mae=0.5254 val_onset_macro_f1=0.2387 best[vitals] (66s)
+epoch 10: loss=1.3111 val_auprc=0.0612 val_vitals_mae=0.5218 val_onset_macro_f1=0.2608 best[vitals, onset] (66s)
+epoch 11: loss=1.2816 val_auprc=0.0652 val_vitals_mae=0.5236 val_onset_macro_f1=0.2689 best[onset] (70s)
+epoch 12: loss=1.2469 val_auprc=0.0576 val_vitals_mae=0.5262 val_onset_macro_f1=0.2509 best[-] (70s)
+epoch 13: loss=1.2122 val_auprc=0.0618 val_vitals_mae=0.5186 val_onset_macro_f1=0.2669 best[vitals] (70s)
+epoch 14: loss=1.1729 val_auprc=0.0566 val_vitals_mae=0.5205 val_onset_macro_f1=0.2616 best[-] (68s)
+epoch 15: loss=1.1434 val_auprc=0.0589 val_vitals_mae=0.5211 val_onset_macro_f1=0.2716 best[onset] (71s)
+epoch 16: loss=1.1330 val_auprc=0.0598 val_vitals_mae=0.5196 val_onset_macro_f1=0.2663 best[-] (67s)
+epoch 17: loss=1.1210 val_auprc=0.0620 val_vitals_mae=0.5172 val_onset_macro_f1=0.2877 best[vitals, onset] (90s)
+epoch 18: loss=1.0894 val_auprc=0.0532 val_vitals_mae=0.5195 val_onset_macro_f1=0.2674 best[-] (79s)
+epoch 19: loss=1.0695 val_auprc=0.0614 val_vitals_mae=0.5168 val_onset_macro_f1=0.2720 best[-] (78s)
+epoch 20: loss=1.0577 val_auprc=0.0583 val_vitals_mae=0.5189 val_onset_macro_f1=0.2572 best[-] (75s)
+epoch 21: loss=1.0483 val_auprc=0.0553 val_vitals_mae=0.5181 val_onset_macro_f1=0.2765 best[-] (75s)
+epoch 22: loss=1.0327 val_auprc=0.0527 val_vitals_mae=0.5181 val_onset_macro_f1=0.2718 best[-] (77s)
+early stopping: no task improved for 5 epochs
+done in 1794s -> results/per_task/gat_transformer_nostatic/seed0

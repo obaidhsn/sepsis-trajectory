@@ -1,0 +1,12 @@
+clipped 211,773 input values outside the training range
+transformer_risk_only: 151,705 trainable parameters on mps
+onset buckets in training windows [15327, 5448, 5920, 117257] -> weights [2.35, 6.61, 6.08, 0.31]
+epoch 1: loss=1.1064 val_auprc=0.0448 best[risk] (50s)
+epoch 2: loss=0.9649 val_auprc=0.0556 best[risk] (49s)
+epoch 3: loss=0.8659 val_auprc=0.0487 best[-] (49s)
+epoch 4: loss=0.7895 val_auprc=0.0499 best[-] (49s)
+epoch 5: loss=0.6933 val_auprc=0.0517 best[-] (49s)
+epoch 6: loss=0.6283 val_auprc=0.0566 best[-] (49s)
+epoch 7: loss=0.5637 val_auprc=0.0549 best[-] (49s)
+early stopping: no task improved for 5 epochs
+done in 422s -> results/per_task/transformer_risk_only/seed0

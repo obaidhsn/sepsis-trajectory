@@ -1,0 +1,34 @@
+clipped 211,773 input values outside the training range
+input ablation: zeroed ['s']
+pre-onset protocol: excluded 10,365 hours at/after onset (all splits)
+transformer_nostatic: 165,575 trainable parameters on mps
+onset buckets in training windows [12785, 6703, 6606, 117858] -> weights [2.81, 5.37, 5.45, 0.31]
+epoch 1: loss=2.2699 val_auprc=0.0285 val_vitals_mae=0.5536 val_onset_macro_f1=0.2344 best[risk, vitals, onset] (51s)
+epoch 2: loss=2.0380 val_auprc=0.0280 val_vitals_mae=0.5369 val_onset_macro_f1=0.2069 best[vitals] (48s)
+epoch 3: loss=1.9067 val_auprc=0.0289 val_vitals_mae=0.5297 val_onset_macro_f1=0.2053 best[vitals] (48s)
+epoch 4: loss=1.7650 val_auprc=0.0289 val_vitals_mae=0.5316 val_onset_macro_f1=0.2231 best[-] (52s)
+epoch 5: loss=1.6546 val_auprc=0.0303 val_vitals_mae=0.5271 val_onset_macro_f1=0.2182 best[risk, vitals] (51s)
+epoch 6: loss=1.5605 val_auprc=0.0313 val_vitals_mae=0.5260 val_onset_macro_f1=0.2306 best[vitals] (51s)
+epoch 7: loss=1.4888 val_auprc=0.0338 val_vitals_mae=0.5294 val_onset_macro_f1=0.2566 best[risk, onset] (49s)
+epoch 8: loss=1.4119 val_auprc=0.0352 val_vitals_mae=0.5233 val_onset_macro_f1=0.2653 best[risk, vitals, onset] (49s)
+epoch 9: loss=1.3535 val_auprc=0.0361 val_vitals_mae=0.5283 val_onset_macro_f1=0.2677 best[onset] (48s)
+epoch 10: loss=1.3083 val_auprc=0.0345 val_vitals_mae=0.5236 val_onset_macro_f1=0.2507 best[-] (48s)
+epoch 11: loss=1.2709 val_auprc=0.0333 val_vitals_mae=0.5247 val_onset_macro_f1=0.2399 best[-] (48s)
+epoch 12: loss=1.2344 val_auprc=0.0313 val_vitals_mae=0.5204 val_onset_macro_f1=0.2441 best[vitals] (49s)
+epoch 13: loss=1.1942 val_auprc=0.0375 val_vitals_mae=0.5210 val_onset_macro_f1=0.2565 best[risk] (49s)
+epoch 14: loss=1.1617 val_auprc=0.0350 val_vitals_mae=0.5255 val_onset_macro_f1=0.2563 best[-] (49s)
+epoch 15: loss=1.1333 val_auprc=0.0391 val_vitals_mae=0.5210 val_onset_macro_f1=0.2659 best[risk] (49s)
+epoch 16: loss=1.1173 val_auprc=0.0343 val_vitals_mae=0.5185 val_onset_macro_f1=0.2665 best[vitals] (48s)
+epoch 17: loss=1.0941 val_auprc=0.0358 val_vitals_mae=0.5183 val_onset_macro_f1=0.2664 best[-] (47s)
+epoch 18: loss=1.0764 val_auprc=0.0358 val_vitals_mae=0.5165 val_onset_macro_f1=0.2566 best[vitals] (47s)
+epoch 19: loss=1.0579 val_auprc=0.0342 val_vitals_mae=0.5179 val_onset_macro_f1=0.2599 best[-] (53s)
+epoch 20: loss=1.0403 val_auprc=0.0359 val_vitals_mae=0.5157 val_onset_macro_f1=0.2665 best[-] (53s)
+epoch 21: loss=1.0345 val_auprc=0.0368 val_vitals_mae=0.5168 val_onset_macro_f1=0.2752 best[onset] (53s)
+epoch 22: loss=1.0139 val_auprc=0.0374 val_vitals_mae=0.5137 val_onset_macro_f1=0.2750 best[vitals] (54s)
+epoch 23: loss=1.0017 val_auprc=0.0379 val_vitals_mae=0.5146 val_onset_macro_f1=0.2730 best[-] (53s)
+epoch 24: loss=0.9870 val_auprc=0.0341 val_vitals_mae=0.5140 val_onset_macro_f1=0.2618 best[-] (53s)
+epoch 25: loss=0.9779 val_auprc=0.0377 val_vitals_mae=0.5153 val_onset_macro_f1=0.2749 best[-] (53s)
+epoch 26: loss=0.9659 val_auprc=0.0350 val_vitals_mae=0.5145 val_onset_macro_f1=0.2633 best[-] (54s)
+epoch 27: loss=0.9528 val_auprc=0.0390 val_vitals_mae=0.5160 val_onset_macro_f1=0.2746 best[-] (54s)
+early stopping: no task improved for 5 epochs
+done in 1525s -> results/pre_onset/transformer_nostatic/seed0

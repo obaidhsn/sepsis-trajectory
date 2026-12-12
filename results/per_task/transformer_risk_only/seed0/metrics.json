@@ -1,0 +1,87 @@
+{
+  "n_params": 151705,
+  "val": {
+    "risk": {
+      "auroc": 0.7871598243589386,
+      "auprc": 0.05563733468155275,
+      "brier": 0.17575328179809416,
+      "ece": 0.275737748284542
+    },
+    "early_warning@max_utility": {
+      "threshold": 0.61,
+      "utility": 0.42231542763326657,
+      "detection_rate": 0.943127962085308,
+      "n_eligible_septic": 211,
+      "median_warning_hours": 43.0,
+      "mean_warning_hours": 61.1356783919598,
+      "false_alarm_hours_per_patient_day": 4.593080594895262,
+      "false_alarm_episodes_per_patient_day": 0.7706812892027299
+    },
+    "early_warning@fixed_fa": {
+      "threshold": 0.8212113976478577,
+      "utility": 0.04959853265609773,
+      "detection_rate": 0.6018957345971564,
+      "n_eligible_septic": 211,
+      "median_warning_hours": 39.0,
+      "mean_warning_hours": 56.267716535433074,
+      "false_alarm_hours_per_patient_day": 0.9998027535602984,
+      "false_alarm_episodes_per_patient_day": 0.25444790721527477
+    }
+  },
+  "test_A": {
+    "risk": {
+      "auroc": 0.7554046028091174,
+      "auprc": 0.05124094403823354,
+      "brier": 0.1790127891926552,
+      "ece": 0.2787516243080445
+    },
+    "early_warning@max_utility": {
+      "threshold": 0.61,
+      "utility": 0.33521247928342796,
+      "detection_rate": 0.9323671497584541,
+      "n_eligible_septic": 207,
+      "median_warning_hours": 41.0,
+      "mean_warning_hours": 67.11398963730569,
+      "false_alarm_hours_per_patient_day": 4.564613246873552,
+      "false_alarm_episodes_per_patient_day": 0.7948124131542381
+    },
+    "early_warning@fixed_fa": {
+      "threshold": 0.8212113976478577,
+      "utility": 0.05712839846665732,
+      "detection_rate": 0.5265700483091788,
+      "n_eligible_septic": 207,
+      "median_warning_hours": 44.0,
+      "mean_warning_hours": 70.14678899082568,
+      "false_alarm_hours_per_patient_day": 0.9726725335803613,
+      "false_alarm_episodes_per_patient_day": 0.25775822139879573
+    }
+  },
+  "test_B": {
+    "risk": {
+      "auroc": 0.7403480730418948,
+      "auprc": 0.034110404489922336,
+      "brier": 0.141989285815104,
+      "ece": 0.23299776139434766
+    },
+    "early_warning@max_utility": {
+      "threshold": 0.61,
+      "utility": 0.1779795811999882,
+      "detection_rate": 0.8773006134969326,
+      "n_eligible_septic": 815,
+      "median_warning_hours": 49.0,
+      "mean_warning_hours": 69.7048951048951,
+      "false_alarm_hours_per_patient_day": 3.7499557266657932,
+      "false_alarm_episodes_per_patient_day": 0.6899556402787996
+    },
+    "early_warning@fixed_fa": {
+      "threshold": 0.8212113976478577,
+      "utility": 0.006714290094123163,
+      "detection_rate": 0.403680981595092,
+      "n_eligible_septic": 815,
+      "median_warning_hours": 47.0,
+      "mean_warning_hours": 68.78115501519757,
+      "false_alarm_hours_per_patient_day": 0.745934412114912,
+      "false_alarm_episodes_per_patient_day": 0.20297488010205184
+    }
+  }
+}

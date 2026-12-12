@@ -1,0 +1,38 @@
+{
+  "experiment": "informer",
+  "seed": 0,
+  "config_file": "configs/experiments/informer.yaml",
+  "overrides": [
+    "paths.results_dir=results/pre_onset"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/informer.yaml --seed 0 --name informer --override paths.results_dir=results/pre_onset",
+  "started_utc": "2026-12-10T13:39:53+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "pre_onset_only": true,
+  "hours_at_or_after_onset_excluded": 10365,
+  "onset_bucket_counts_train": [
+    12785,
+    6703,
+    6606,
+    117858
+  ],
+  "n_params": 162567,
+  "best_epoch": 23,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 23,
+    "vitals": 30,
+    "onset": 25
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.0423794140483276,
+  "train_seconds": 2134.2,
+  "total_seconds": 2522.9,
+  "finished_utc": "2026-12-10T14:21:56+00:00"
+}

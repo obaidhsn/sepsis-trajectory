@@ -1,0 +1,36 @@
+{
+  "experiment": "gat_clinical_prior",
+  "seed": 1,
+  "config_file": "configs/experiments/gat_clinical_prior.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_clinical_prior.yaml --seed 1 --name gat_clinical_prior --override paths.results_dir=results/per_task",
+  "started_utc": "2026-12-09T22:10:58+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15288,
+    5470,
+    6048,
+    117146
+  ],
+  "n_params": 159855,
+  "best_epoch": 9,
+  "epochs_run": 24,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 9,
+    "vitals": 19,
+    "onset": 9
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.07301735782391201,
+  "train_seconds": 1427.3,
+  "total_seconds": 1603.2,
+  "finished_utc": "2026-12-09T22:37:41+00:00"
+}

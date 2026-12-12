@@ -1,0 +1,49 @@
+# Pre-onset protocol (data.pre_onset_only=true, default). Results in results/pre_onset/. Staff-requested items first.
+# 1. Temporal vs graph models, 3 seeds (calibration on test_B is in every run)
+transformer        | configs/experiments/transformer.yaml | 0 |
+gat_transformer    | configs/experiments/gat_transformer.yaml | 0 |
+gat_clinical_prior | configs/experiments/gat_clinical_prior.yaml | 0 |
+gat_correlation    | configs/experiments/gat_correlation.yaml | 0 |
+gat_none           | configs/experiments/gat_none.yaml | 0 |
+transformer        | configs/experiments/transformer.yaml | 1 |
+gat_transformer    | configs/experiments/gat_transformer.yaml | 1 |
+gat_clinical_prior | configs/experiments/gat_clinical_prior.yaml | 1 |
+gat_correlation    | configs/experiments/gat_correlation.yaml | 1 |
+gat_none           | configs/experiments/gat_none.yaml | 1 |
+transformer        | configs/experiments/transformer.yaml | 2 |
+gat_transformer    | configs/experiments/gat_transformer.yaml | 2 |
+gat_clinical_prior | configs/experiments/gat_clinical_prior.yaml | 2 |
+gat_correlation    | configs/experiments/gat_correlation.yaml | 2 |
+gat_none           | configs/experiments/gat_none.yaml | 2 |
+
+# 2. Baselines (seed 0)
+persistence        | configs/experiments/persistence.yaml | 0 |
+linear             | configs/experiments/linear.yaml | 0 |
+mlp                | configs/experiments/mlp.yaml | 0 |
+grud               | configs/experiments/grud.yaml | 0 |
+autoformer         | configs/experiments/autoformer.yaml | 0 |
+informer           | configs/experiments/informer.yaml | 0 |
+
+# 3. Random graph and GATv2, 3 seeds (GATv2 is ~3x slower per epoch)
+gat_random         | configs/experiments/gat_random.yaml | 0 |
+gatv2              | configs/experiments/gatv2.yaml | 0 |
+gat_random         | configs/experiments/gat_random.yaml | 1 |
+gatv2              | configs/experiments/gatv2.yaml | 1 |
+gat_random         | configs/experiments/gat_random.yaml | 2 |
+gatv2              | configs/experiments/gatv2.yaml | 2 |
+
+# 4. Ablations (seed 0)
+transformer_risk_only | configs/experiments/transformer.yaml | 0 | train.tasks=[risk]
+transformer_vitals_only | configs/experiments/transformer.yaml | 0 | train.tasks=[vitals]
+transformer_lb12 | configs/experiments/transformer.yaml | 0 | data.lookback=12
+transformer_lb48 | configs/experiments/transformer.yaml | 0 | data.lookback=48
+transformer_nomask | configs/experiments/transformer.yaml | 0 | data.use_mask=false
+transformer_nodelta | configs/experiments/transformer.yaml | 0 | data.use_delta=false
+transformer_nostatic | configs/experiments/transformer.yaml | 0 | data.use_static=false
+gat_transformer_risk_only | configs/experiments/gat_transformer.yaml | 0 | train.tasks=[risk]
+gat_transformer_vitals_only | configs/experiments/gat_transformer.yaml | 0 | train.tasks=[vitals]
+gat_transformer_lb12 | configs/experiments/gat_transformer.yaml | 0 | data.lookback=12
+gat_transformer_lb48 | configs/experiments/gat_transformer.yaml | 0 | data.lookback=48
+gat_transformer_nomask | configs/experiments/gat_transformer.yaml | 0 | data.use_mask=false
+gat_transformer_nodelta | configs/experiments/gat_transformer.yaml | 0 | data.use_delta=false
+gat_transformer_nostatic | configs/experiments/gat_transformer.yaml | 0 | data.use_static=false

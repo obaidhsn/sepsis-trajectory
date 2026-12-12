@@ -1,0 +1,42 @@
+{
+  "experiment": "gat_transformer_nodelta",
+  "seed": 0,
+  "config_file": "configs/experiments/gat_transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/pre_onset",
+    "data.use_delta=false"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_transformer.yaml --seed 0 --name gat_transformer_nodelta --override paths.results_dir=results/pre_onset data.use_delta=false",
+  "started_utc": "2026-12-10T20:13:34+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "ablated_inputs": [
+    "delta_n"
+  ],
+  "pre_onset_only": true,
+  "hours_at_or_after_onset_excluded": 10365,
+  "onset_bucket_counts_train": [
+    12785,
+    6703,
+    6606,
+    117858
+  ],
+  "n_params": 159855,
+  "best_epoch": 15,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 15,
+    "vitals": 26,
+    "onset": 28
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.04360526563442644,
+  "train_seconds": 1905.7,
+  "total_seconds": 2167.7,
+  "finished_utc": "2026-12-10T20:49:42+00:00"
+}

@@ -1,0 +1,15 @@
+clipped 211,773 input values outside the training range
+gatv2: 167,919 trainable parameters on mps
+onset buckets in training windows [15288, 5470, 6048, 117146] -> weights [2.35, 6.58, 5.95, 0.31]
+epoch 1: loss=2.3378 val_auprc=0.0561 val_vitals_mae=0.5680 val_onset_macro_f1=0.2287 best[risk, vitals, onset] (189s)
+epoch 2: loss=2.0825 val_auprc=0.0563 val_vitals_mae=0.5494 val_onset_macro_f1=0.2513 best[vitals, onset] (189s)
+epoch 3: loss=1.8898 val_auprc=0.0663 val_vitals_mae=0.5406 val_onset_macro_f1=0.2588 best[risk, vitals, onset] (185s)
+epoch 4: loss=1.7572 val_auprc=0.0594 val_vitals_mae=0.5349 val_onset_macro_f1=0.2628 best[vitals, onset] (188s)
+epoch 5: loss=1.6297 val_auprc=0.0600 val_vitals_mae=0.5325 val_onset_macro_f1=0.2342 best[vitals] (182s)
+epoch 6: loss=1.5251 val_auprc=0.0564 val_vitals_mae=0.5286 val_onset_macro_f1=0.2442 best[vitals] (189s)
+epoch 7: loss=1.4479 val_auprc=0.0611 val_vitals_mae=0.5293 val_onset_macro_f1=0.2532 best[-] (211s)
+epoch 8: loss=1.3828 val_auprc=0.0610 val_vitals_mae=0.5290 val_onset_macro_f1=0.2553 best[-] (194s)
+epoch 9: loss=1.3380 val_auprc=0.0680 val_vitals_mae=0.5276 val_onset_macro_f1=0.2452 best[risk, vitals] (185s)
+epoch 10: loss=1.2796 val_auprc=0.0664 val_vitals_mae=0.5235 val_onset_macro_f1=0.2628 best[vitals] (192s)
+/opt/anaconda3/envs/Tibbling_AI/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-67308-a_m60ace'}
+  warnings.warn(
