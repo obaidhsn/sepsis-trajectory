@@ -85,6 +85,8 @@ class SepsisWindowDataset(Dataset):
         for pid in self.ids:
             rec = self.patients[pid]
             T = n_hours(rec)
+            if T <= 0:  # no hour before onset to predict from (prepare_data removes these patients)
+                continue
             k = self.wpp * (self.oversample if rec["t_sepsis"] >= 0 else 1)
             for t in self.rng.integers(0, T, size=k):
                 index.append((pid, int(t)))

@@ -1,5 +1,11 @@
 {
   "hours_at_or_after_onset_excluded": 10365,
+  "patients_without_prediction_hours_removed": {
+    "train": 0,
+    "val": 0,
+    "test_A": 0,
+    "test_B": 0
+  },
   "splits": {
     "train": {
       "windows": 549464,
@@ -27,6 +33,7 @@
       "max_window_end_minus_onset": -1
     }
   },
+  "onset_at_hour0_handled": true,
   "perturbation_test": {
     "transformer": {
       "patients": 150,

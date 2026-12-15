@@ -34,8 +34,8 @@ from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from sepsis.constants import DYNAMIC
-from sepsis.data.dataset import collate_windows, make_window
-from sepsis.data.preprocess import load_processed
+from sepsis.data.dataset import collate_windows, make_window, n_hours
+from sepsis.data.prepare import data_key, prepare_data
 from sepsis.graphs.builders import clinical_prior_graph
 from sepsis.models import build_model
 
@@ -47,7 +47,9 @@ def sample_windows(patients, ids, cfg, n_per_group, rng):
     pre, non = [], []
     for pid in ids:
         rec = patients[pid]
-        T, ts = len(rec["label"]), rec["t_sepsis"]
+        T, ts = n_hours(rec), rec["t_sepsis"]  # T respects the run's pre-onset cut
+        if T <= 0:
+            continue
         if ts >= 0:
             pre += [(pid, t) for t in range(max(0, ts - 12), min(ts, T))]
         else:
@@ -144,15 +146,20 @@ def main():
         if p.parent.parent.name in ("gat_transformer", "gat_clinical_prior", "gat_correlation", "gat_none", "gat_random", "gatv2"))
     torch.set_grad_enabled(False)
 
-    patients, splits = load_processed("data/processed")
-    lo = np.min([patients[p]["x"].min(0) for p in splits["train"]], axis=0)
-    hi = np.max([patients[p]["x"].max(0) for p in splits["train"]], axis=0)
-    for rec in patients.values():
-        np.clip(rec["x"], lo, hi, out=rec["x"])
+    # Each run is analysed on its own prepared data (clipping, input ablations, pre-onset cut, as in
+    # training), rebuilt from the run's saved config. Runs are grouped by that preparation so the
+    # 0.8 GB patient file is loaded once per distinct setup, and only one copy is held at a time.
+    cfgs = {run: yaml.safe_load(open(run / "config.yaml")) for run in runs}
+    runs = sorted(runs, key=lambda r: (data_key(cfgs[r]), str(r)))
+    prepared_key, patients, splits = None, None, None
 
     summary, maps_by_exp = [], {}
     for run in runs:
-        cfg = yaml.safe_load(open(run / "config.yaml"))
+        cfg = cfgs[run]
+        if data_key(cfg) != prepared_key:
+            patients = splits = None
+            patients, splits, _ = prepare_data(cfg)
+            prepared_key = data_key(cfg)
         exp, seed = run.parent.name, cfg["train"]["seed"]
         epochs = json.load(open(run / "history.json"))["best_epoch_per_task"]
         adj = np.load(run / "adjacency.npy")
@@ -162,7 +169,9 @@ def main():
             model = build_model(cfg, adj)
             model.load_state_dict(torch.load(run / f"best_{snap}.pt", map_location="cpu"))
             res = {"experiment": exp, "seed": seed, "snapshot": snap, "epoch": epochs.get(snap),
-                   "split": a.split, "graph": cfg["model"].get("graph"), "edges": int(adj.sum())}
+                   "split": a.split, "graph": cfg["model"].get("graph"), "edges": int(adj.sum()),
+                   "data_prep": dict(zip(("processed_dir", "clip_inputs", "use_mask", "use_delta", "use_static",
+                                          "pre_onset_only"), prepared_key))}
             att, preds = {}, {}
             for g, ws in win.items():
                 att[g], preds[g], _ = run_model(model, ws)

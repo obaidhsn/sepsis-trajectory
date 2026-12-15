@@ -1,7 +1,8 @@
 """Check that no information from sepsis onset onwards reaches any prediction (pre-onset protocol).
 
 1. Structural: with the cut applied, every training and evaluation window of every split ends at an
-   hour t < t_sepsis; risk positives are exactly the 6 h before onset; no onset target has <= 0 h left.
+   hour t < t_sepsis; risk positives are exactly the 6 h before onset; no onset target has <= 0 h left;
+   septic patients with onset at hour 0 (no pre-onset hours) are removed and cannot crash the sampler.
 2. Empirical: overwrite every input at hours >= t_sepsis of septic test patients with random noise
    and check that the predictions of a (randomly initialised) Transformer and GAT + Transformer do
    not change at all.
@@ -17,7 +18,7 @@ import torch
 
 from sepsis.config import load_config
 from sepsis.data.dataset import PatientSequenceDataset, SepsisWindowDataset, apply_pre_onset_cut, n_hours
-from sepsis.data.preprocess import load_processed
+from sepsis.data.prepare import drop_patients_without_hours, prepare_data
 from sepsis.graphs import build_adjacency
 from sepsis.models import build_model
 from sepsis.training import predict
@@ -25,11 +26,30 @@ from sepsis.utils import save_json
 
 
 def main():
-    patients, splits = load_processed("data/processed")
-    excluded = apply_pre_onset_cut(patients)
-    report = {"hours_at_or_after_onset_excluded": excluded, "splits": {}}
+    # Same preparation as training (sepsis.data.prepare) with the default, pre-onset config.
+    cfg = load_config("configs/default.yaml")
+    assert cfg["data"].get("pre_onset_only"), "configs/default.yaml must set data.pre_onset_only: true"
+    patients, splits, info = prepare_data(cfg)
+    report = {"hours_at_or_after_onset_excluded": info["hours_at_or_after_onset_excluded"],
+              "patients_without_prediction_hours_removed": info["patients_without_prediction_hours_removed"],
+              "splits": {}}
+
+    # A septic patient with onset at hour 0 has no hour to predict from: prepare_data must drop it and
+    # the training sampler must not fail on it.
+    first = splits["train"][0]
+    fake = {**patients[first], "t_sepsis": 0}
+    probe = {"onset0": fake, first: patients[first]}
+    apply_pre_onset_cut({"onset0": fake})
+    assert n_hours(fake) == 0
+    assert all(pid != "onset0" for pid, _ in SepsisWindowDataset(probe, ["onset0", first], seed=0).index)
+    assert len(PatientSequenceDataset(probe, ["onset0"])) == 0
+    kept, removed = drop_patients_without_hours(probe, {"train": ["onset0", first], "seed": 0})
+    assert kept == {"train": [first], "seed": 0} and removed == {"train": 1}
+    report["onset_at_hour0_handled"] = True
+
     for sp in ("train", "val", "test_A", "test_B"):
         ids = splits[sp]
+        assert all(n_hours(patients[p]) > 0 for p in ids), f"{sp}: patient with no pre-onset hours not removed"
         bad = sum(1 for p in ids if patients[p]["t_sepsis"] >= 0 and n_hours(patients[p]) > patients[p]["t_sepsis"])
         seq = PatientSequenceDataset(patients, ids)
         hours = np.array([t for _, _, t in seq.index])

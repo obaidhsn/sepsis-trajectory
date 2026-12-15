@@ -106,6 +106,13 @@ ends at an hour t < t_sepsis. Non-septic stays are used in full.
   exactly the 6 h before onset) and replaces all inputs at hours ≥ t_sepsis of 150 septic test patients with
   random noise. The predictions of the Transformer and the GAT + Transformer do not change at all (max
   |Δ| = 0.0). Output: `results/pre_onset/leakage_check.json`.
+- Septic patients with no hour before onset (onset at hour 0, so nothing is left after the cut) are removed
+  from every split, since they have no hour to predict from. With the Challenge definition, onset is at the
+  earliest hour 6, so no patient is removed in this dataset (0 in every split, recorded in each run's
+  `run_info.json`). The filter guards against other onset definitions or data versions.
+- One function, `sepsis.data.prepare.prepare_data`, applies each run's data preparation: input clipping,
+  input ablations, the pre-onset cut and this filter. Training and every script that reloads a trained run
+  (attention analysis, leakage check) use it, rebuilding the preparation from the run's saved config.
 - Statistics fitted on the training patients (normaliser, input clipping range, correlation graph) use
   their whole stays. This is training data only and does not touch validation or test patients.
 - Early-warning metrics are computed on the same cut stays (see `evaluation.md`), so the utility score is a

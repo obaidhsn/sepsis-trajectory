@@ -22,8 +22,8 @@ import yaml
 
 from sepsis.config import load_config
 from sepsis.constants import DYNAMIC, VITALS
-from sepsis.data.dataset import PatientSequenceDataset, SepsisWindowDataset, apply_pre_onset_cut
-from sepsis.data.preprocess import load_processed
+from sepsis.data.dataset import PatientSequenceDataset, SepsisWindowDataset
+from sepsis.data.prepare import prepare_data
 from sepsis.evaluation import (evaluate_predictions, select_threshold_fixed_fa,
                                select_threshold_utility)
 from sepsis.evaluation.metrics import apply_platt, calibration_metrics, fit_platt
@@ -81,40 +81,11 @@ def main():
         run_info = {**previous, "re_evaluated": {k: run_info[k] for k in ("command", "started_utc", "device")}}
     save_json(run_info, out_dir / "run_info.json")
 
-    patients, splits = load_processed(cfg["paths"]["processed_dir"])
+    # Clipping, input ablations, the pre-onset cut and removal of patients with no pre-onset hours:
+    # shared with the analysis scripts (sepsis.data.prepare), so they see exactly these inputs.
+    patients, splits, prep_info = prepare_data(cfg)
+    run_info.update(prep_info)
     d = cfg["data"]
-    if d.get("clip_inputs", True):
-        # Clip every normalised variable to the range seen in the training patients. Training data is
-        # unchanged; val/test values outside that range (e.g. data-entry errors such as an FiO2 of
-        # thousands at Hospital B) can otherwise blow up models without input normalisation.
-        lo = np.min([patients[p]["x"].min(0) for p in splits["train"]], axis=0)
-        hi = np.max([patients[p]["x"].max(0) for p in splits["train"]], axis=0)
-        n_clipped = 0
-        for rec in patients.values():
-            n_clipped += int(((rec["x"] < lo) | (rec["x"] > hi)).sum())
-            np.clip(rec["x"], lo, hi, out=rec["x"])
-        run_info["inputs_clipped_to_train_range"] = n_clipped
-        print(f"clipped {n_clipped:,} input values outside the training range")
-    # Input ablations: zero an input block for every patient. Shapes (and so parameter counts) are
-    # unchanged; the model just receives no information in that block. Targets come from y_raw/label,
-    # so they are unaffected.
-    ablated = [k for k, flag in (("mask", "use_mask"), ("delta_n", "use_delta"), ("s", "use_static"))
-               if not d.get(flag, True)]
-    for rec in patients.values():
-        for k in ablated:
-            rec[k] = np.zeros_like(rec[k])
-    if ablated:
-        run_info["ablated_inputs"] = ablated
-        print(f"input ablation: zeroed {ablated}")
-    if d.get("pre_onset_only", False):
-        # Pre-onset protocol: septic stays are cut at onset for prediction. Every window (train, val,
-        # test; every task) ends at an hour t < t_sepsis, so no input from onset onwards is ever seen.
-        # Risk at hour t is then "onset within the next 6 h" (SepsisLabel = 1 from t_sepsis - 6), and
-        # time-to-onset is 1-6 / 6-12 / 12-24 / >24 h or never.
-        dropped = apply_pre_onset_cut(patients)
-        run_info["pre_onset_only"] = True
-        run_info["hours_at_or_after_onset_excluded"] = int(dropped)
-        print(f"pre-onset protocol: excluded {dropped:,} hours at/after onset (all splits)")
     adjacency = None
     if cfg["model"]["name"] == "gat_transformer":
         kind = cfg["model"].get("graph", "learned")
