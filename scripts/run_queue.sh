@@ -27,7 +27,8 @@ run_one() {
   if pgrep -f -- "--seed $seed --name $name " > /dev/null; then
     echo "$(date '+%F %T') skip  $name seed $seed (already running)" >> "$OUT/logs/queue.log"; return 0
   fi
-  free_gb=$(df -g "$OUT" | awk 'NR==2 {print $4}')
+  # POSIX df output in 1 KiB blocks works on both macOS and Linux (df -g is macOS-only)
+  free_gb=$(df -Pk "$OUT" | awk 'NR==2 {print int($4 / 1048576)}')
   if [ "$free_gb" -lt "$MIN_FREE_GB" ]; then
     echo "$(date '+%F %T') SKIP  $name seed $seed: only ${free_gb} GB disk free (< $MIN_FREE_GB GB)" >> "$OUT/logs/queue.log"; return 0
   fi

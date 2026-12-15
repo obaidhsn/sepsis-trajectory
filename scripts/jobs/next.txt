@@ -1,4 +1,6 @@
-# name | config | seed | overrides          (per-task protocol; run with scripts/run_queue.sh)
+# name | config | seed | overrides          (earlier per-task protocol, kept for reference; run with scripts/run_queue.sh)
+# The current default is the pre-onset protocol (scripts/jobs/pre_onset.txt). To rerun this list as it was run:
+#   JOBS=scripts/jobs/next.txt OUT=results/per_task bash scripts/run_queue.sh  and add data.pre_onset_only=false to each job's overrides.
 
 # 1. Core result + graph ablation: 3 seeds each (seed 0 of the first four already exists)
 gat_none           | configs/experiments/gat_none.yaml           | 0 |

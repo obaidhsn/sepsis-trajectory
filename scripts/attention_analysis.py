@@ -164,6 +164,10 @@ def main():
         epochs = json.load(open(run / "history.json"))["best_epoch_per_task"]
         adj = np.load(run / "adjacency.npy")
         win = sample_windows(patients, splits[a.split], cfg, a.n, np.random.default_rng(0))
+        empty = [g for g in GROUPS if not win[g]]
+        if empty:  # every comparison below needs windows from both groups
+            print(f"skipping {run}: no {' or '.join(empty)} windows in {a.split}", flush=True)
+            continue
         obs = {g: np.mean([w["m"].mean(0) for w in ws], 0) for g, ws in win.items()}  # per-variable observed rate
         for snap in a.snapshots:
             model = build_model(cfg, adj)
