@@ -1,0 +1,38 @@
+{
+  "experiment": "gat_none",
+  "seed": 2,
+  "config_file": "configs/experiments/gat_none.yaml",
+  "overrides": [
+    "paths.results_dir=results/pre_onset"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_none.yaml --seed 2 --name gat_none --override paths.results_dir=results/pre_onset",
+  "started_utc": "2026-12-10T13:12:30+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "pre_onset_only": true,
+  "hours_at_or_after_onset_excluded": 10365,
+  "onset_bucket_counts_train": [
+    12748,
+    6548,
+    6831,
+    117825
+  ],
+  "n_params": 159855,
+  "best_epoch": 27,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 27,
+    "vitals": 28,
+    "onset": 30
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.04552397841650141,
+  "train_seconds": 1424.2,
+  "total_seconds": 1640.1,
+  "finished_utc": "2026-12-10T13:39:50+00:00"
+}

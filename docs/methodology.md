@@ -12,7 +12,7 @@ Default lookback L = 24 h, horizon H = 6 h.
 | Key | Shape | Task |
 |---|---|---|
 | `vitals` | B×H×7 | normalised vitals at t+1…t+6 |
-| `risk` | B | logit of SepsisLabel at hour *t* |
+| `risk` | B | logit of onset within 6 h at hour *t* < t_sepsis |
 | `onset` | B×4 | logits over onset buckets |
 
 ## Models (`src/sepsis/models/`)
@@ -83,21 +83,54 @@ Why: in the mid-evaluation runs validation AUPRC peaked in epoch 1–6 and then 
 checkpoint on AUPRC alone therefore also froze the vitals and onset heads at an early, noisy epoch.
 The original protocol is still available as `--override train.selection=risk_auprc`.
 
+## Prediction targets and leakage control (pre-onset protocol, `data.pre_onset_only: true`)
+
+**No prediction is made from data at or after sepsis onset.** For every septic patient the stay is cut at the
+clinical onset hour t_sepsis (= first `SepsisLabel` hour + 6, the Challenge definition). Every window used for
+training, model selection, threshold selection, calibration and testing, in every split and for every task,
+ends at an hour t < t_sepsis. Non-septic stays are used in full.
+
+| Task | Definition at hour t (only hours t < t_sepsis of septic patients, all hours of others) |
+|---|---|
+| Risk | P(onset within the next 6 h), i.e. t_sepsis − 6 ≤ t < t_sepsis. Positive hours are exactly the 6 h before onset |
+| Time to onset | hours left t_sepsis − t in buckets 1–6, 6–12, 12–24, >24 h or never septic |
+| Vitals | HR, O2Sat, Temp, SBP, MAP, DBP, Resp at t+1…t+6. Only the forecast *targets* may lie after onset; the inputs never do |
+
+- Why: `SepsisLabel` stays 1 after onset, so 37% of positive hours in every split (4,487 of 12,005 in train;
+  3,969 of 10,780 at Hospital B) came from patients who were already septic. Those hours are easy positives and
+  are not early warning. The earlier protocol (`results/per_task/`) included them, and also put hours at or after
+  onset into the ≤6 h onset bucket. Results from the two protocols are not comparable.
+- Inputs are causal: forward-fill only uses earlier values, time-since-measured only looks back, and a
+  window holds hours [t−L+1, t].
+- `scripts/check_leakage.py` checks this on every split (no window ends at or after onset; positives are
+  exactly the 6 h before onset) and replaces all inputs at hours ≥ t_sepsis of 150 septic test patients with
+  random noise. The predictions of the Transformer and the GAT + Transformer do not change at all (max
+  |Δ| = 0.0). Output: `results/pre_onset/leakage_check.json`.
+- Septic patients with no hour before onset (onset at hour 0, so nothing is left after the cut) are removed
+  from every split, since they have no hour to predict from. With the Challenge definition, onset is at the
+  earliest hour 6, so no patient is removed in this dataset (0 in every split, recorded in each run's
+  `run_info.json`). The filter guards against other onset definitions or data versions.
+- One function, `sepsis.data.prepare.prepare_data`, applies each run's data preparation: input clipping,
+  input ablations, the pre-onset cut and this filter. Training and every script that reloads a trained run
+  (attention analysis, leakage check) use it, rebuilding the preparation from the run's saved config.
+- Statistics fitted on the training patients (normaliser, input clipping range, correlation graph) use
+  their whole stays. This is training data only and does not touch validation or test patients.
+- Early-warning metrics are computed on the same cut stays (see `evaluation.md`), so the utility score is a
+  pre-onset utility, not the official Challenge number.
+
 Per-task selection uses up to three snapshots of the same architecture, so it is a selection rule, not a
 larger model. The parameter count reported is that of one model.
 
 ## Ablations
 
-1. Graph type: learned / clinical prior / correlation / none
-2. Inputs: with vs. without mask and delta features (to add as a config flag)
+1. Graph type: learned / clinical prior / correlation / none / random (same edge count as clinical prior); GATv2 attention
+2. Inputs: without mask / delta / static features (`data.use_mask|use_delta|use_static=false`)
 3. Single-task vs. multi-task: `--override "train.tasks=[risk]"`
 4. Lookback: `--override data.lookback=12|24|48`
 
-## Open decisions
+## Decisions
 
-- **Hours after onset.** (still open) `SepsisLabel` stays 1 after onset, so the risk target means
-  "onset within 6 h, *or already septic*". The ≤6 h onset bucket currently also contains hours at
-  or after onset (`data/targets.py`). Options are to keep this, to add a separate "post-onset" bucket,
-  or to drop post-onset hours from the onset loss. Decide and state it in the report.
-- **Input ablation flag.** Inputs without mask and delta are not implemented yet. Static features can be switched off with
-  `--override data.use_static=false`.
+- **Hours after onset** (resolved 2026-12-10): excluded from every task, split and stage; see "Prediction
+  targets and leakage control" above.
+- **Input ablations**: `data.use_mask`, `data.use_delta`, `data.use_static` = false zero that input block
+  (shapes and parameter counts unchanged).

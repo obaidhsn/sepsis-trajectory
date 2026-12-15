@@ -1,0 +1,35 @@
+{
+  "experiment": "transformer_risk_only",
+  "seed": 0,
+  "config_file": "configs/experiments/transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task",
+    "train.tasks=[risk]"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/transformer.yaml --seed 0 --name transformer_risk_only --override paths.results_dir=results/per_task train.tasks=[risk]",
+  "started_utc": "2026-12-09T23:53:21+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15327,
+    5448,
+    5920,
+    117257
+  ],
+  "n_params": 151705,
+  "best_epoch": 2,
+  "epochs_run": 7,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 2
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.05563733468155275,
+  "train_seconds": 347.3,
+  "total_seconds": 421.6,
+  "finished_utc": "2026-12-10T00:00:23+00:00"
+}

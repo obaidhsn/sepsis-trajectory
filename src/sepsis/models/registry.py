@@ -40,6 +40,7 @@ def build_model(cfg: dict, adjacency=None):
             raise ValueError("gat_transformer needs an adjacency matrix")
         dims["adjacency"] = adjacency
     m.pop("graph", None)
+    m.pop("graph_seed", None)
     return MODEL_REGISTRY[name](**dims, **m)
 
 

@@ -1,0 +1,4 @@
+# GATv2 (dynamic attention) with the learned (fully connected) graph
+base: gat_transformer.yaml
+model:
+  gat_version: 2

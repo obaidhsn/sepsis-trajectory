@@ -1,0 +1,36 @@
+{
+  "experiment": "gat_correlation",
+  "seed": 2,
+  "config_file": "configs/experiments/gat_correlation.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_correlation.yaml --seed 2 --name gat_correlation --override paths.results_dir=results/per_task",
+  "started_utc": "2026-12-09T23:39:12+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15154,
+    5432,
+    6181,
+    117185
+  ],
+  "n_params": 159855,
+  "best_epoch": 19,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 19,
+    "vitals": 26,
+    "onset": 19
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.07061375241666792,
+  "train_seconds": 1888.7,
+  "total_seconds": 2106.0,
+  "finished_utc": "2026-12-10T00:14:18+00:00"
+}

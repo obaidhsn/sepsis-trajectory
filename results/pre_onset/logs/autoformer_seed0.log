@@ -1,0 +1,15 @@
+clipped 211,773 input values outside the training range
+pre-onset protocol: excluded 10,365 hours at/after onset (all splits)
+autoformer: 168,455 trainable parameters on mps
+onset buckets in training windows [12785, 6703, 6606, 117858] -> weights [2.81, 5.37, 5.45, 0.31]
+epoch 1: loss=2.2775 val_auprc=0.0342 val_vitals_mae=0.5372 val_onset_macro_f1=0.2414 best[risk, vitals, onset] (106s)
+epoch 2: loss=2.1063 val_auprc=0.0319 val_vitals_mae=0.5241 val_onset_macro_f1=0.2322 best[vitals] (76s)
+epoch 3: loss=2.0207 val_auprc=0.0372 val_vitals_mae=0.5238 val_onset_macro_f1=0.2372 best[risk] (84s)
+epoch 4: loss=1.9467 val_auprc=0.0387 val_vitals_mae=0.5198 val_onset_macro_f1=0.2468 best[risk, vitals, onset] (86s)
+epoch 5: loss=1.8809 val_auprc=0.0338 val_vitals_mae=0.5260 val_onset_macro_f1=0.2405 best[-] (86s)
+epoch 6: loss=1.8335 val_auprc=0.0369 val_vitals_mae=0.5211 val_onset_macro_f1=0.2206 best[-] (85s)
+epoch 7: loss=1.7797 val_auprc=0.0381 val_vitals_mae=0.5211 val_onset_macro_f1=0.2463 best[-] (87s)
+epoch 8: loss=1.7281 val_auprc=0.0355 val_vitals_mae=0.5218 val_onset_macro_f1=0.2204 best[-] (84s)
+epoch 9: loss=1.6888 val_auprc=0.0383 val_vitals_mae=0.5310 val_onset_macro_f1=0.2348 best[-] (85s)
+early stopping: no task improved for 5 epochs
+done in 970s -> results/pre_onset/autoformer/seed0

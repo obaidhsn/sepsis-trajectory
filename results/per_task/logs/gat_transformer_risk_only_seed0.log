@@ -1,0 +1,11 @@
+clipped 211,773 input values outside the training range
+gat_transformer_risk_only: 148,545 trainable parameters on mps
+onset buckets in training windows [15327, 5448, 5920, 117257] -> weights [2.35, 6.61, 6.08, 0.31]
+epoch 1: loss=1.0856 val_auprc=0.0653 best[risk] (61s)
+epoch 2: loss=0.9465 val_auprc=0.0583 best[-] (60s)
+epoch 3: loss=0.8438 val_auprc=0.0593 best[-] (79s)
+epoch 4: loss=0.7700 val_auprc=0.0624 best[-] (80s)
+epoch 5: loss=0.6817 val_auprc=0.0596 best[-] (79s)
+epoch 6: loss=0.6117 val_auprc=0.0542 best[-] (78s)
+early stopping: no task improved for 5 epochs
+done in 585s -> results/per_task/gat_transformer_risk_only/seed0

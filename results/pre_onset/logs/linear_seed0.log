@@ -1,0 +1,18 @@
+clipped 211,773 input values outside the training range
+pre-onset protocol: excluded 10,365 hours at/after onset (all splits)
+linear: 100,842 trainable parameters on mps
+onset buckets in training windows [12785, 6703, 6606, 117858] -> weights [2.81, 5.37, 5.45, 0.31]
+epoch 1: loss=0.5679 val_vitals_mae=0.5265 best[vitals] (17s)
+epoch 2: loss=0.5357 val_vitals_mae=0.5256 best[-] (17s)
+epoch 3: loss=0.5335 val_vitals_mae=0.5261 best[-] (17s)
+epoch 4: loss=0.5321 val_vitals_mae=0.5322 best[-] (18s)
+epoch 5: loss=0.5322 val_vitals_mae=0.5278 best[-] (18s)
+epoch 6: loss=0.5314 val_vitals_mae=0.5247 best[vitals] (20s)
+epoch 7: loss=0.5317 val_vitals_mae=0.5214 best[vitals] (18s)
+epoch 8: loss=0.5322 val_vitals_mae=0.5271 best[-] (17s)
+epoch 9: loss=0.5315 val_vitals_mae=0.5241 best[-] (17s)
+epoch 10: loss=0.5320 val_vitals_mae=0.5228 best[-] (17s)
+epoch 11: loss=0.5319 val_vitals_mae=0.5298 best[-] (17s)
+epoch 12: loss=0.5325 val_vitals_mae=0.5300 best[-] (17s)
+early stopping: no task improved for 5 epochs
+done in 266s -> results/pre_onset/linear/seed0

@@ -7,6 +7,8 @@ attends only over edges present in the adjacency, so:
   * "clinical_prior" - edges between variables in the same organ system
   * "correlation"    - edges where |corr| on TRAINING data exceeds a threshold
   * "none"           - identity only (ablation: GAT branch sees no neighbours)
+  * "random"         - random symmetric graph with as many edges as clinical_prior
+                       (control: does the prior help through its structure or its density?)
 """
 
 from __future__ import annotations
@@ -52,6 +54,18 @@ def correlation_graph(records: list[dict], threshold: float = 0.2, min_pairs: in
     return adj
 
 
+def random_graph(seed: int = 0, n_edges: int | None = None) -> np.ndarray:
+    """Self-loops + random undirected edges; default edge count = the clinical prior's."""
+    n = len(DYNAMIC)
+    if n_edges is None:
+        n_edges = int((np.triu(clinical_prior_graph(), 1) > 0).sum())
+    iu = np.triu_indices(n, 1)
+    pick = np.random.default_rng(seed).choice(len(iu[0]), size=n_edges, replace=False)
+    adj = np.eye(n, dtype=np.float32)
+    adj[iu[0][pick], iu[1][pick]] = adj[iu[1][pick], iu[0][pick]] = 1.0
+    return adj
+
+
 def build_adjacency(kind: str, train_records: list[dict] | None = None, **kw) -> np.ndarray:
     if kind == "learned":
         return full_graph()
@@ -61,6 +75,8 @@ def build_adjacency(kind: str, train_records: list[dict] | None = None, **kw) ->
         if train_records is None:
             raise ValueError("correlation graph needs training records")
         return correlation_graph(train_records, **kw)
+    if kind == "random":
+        return random_graph(**kw)
     if kind == "none":
         return identity_graph()
     raise ValueError(f"unknown graph type: {kind}")

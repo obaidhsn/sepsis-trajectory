@@ -1,0 +1,4 @@
+# Control: random graph with as many edges as clinical_prior (a new graph for each training seed)
+base: gat_transformer.yaml
+model:
+  graph: random

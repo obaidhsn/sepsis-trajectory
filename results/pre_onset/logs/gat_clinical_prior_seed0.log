@@ -1,0 +1,30 @@
+clipped 211,773 input values outside the training range
+pre-onset protocol: excluded 10,365 hours at/after onset (all splits)
+gat_clinical_prior: 159,855 trainable parameters on mps
+onset buckets in training windows [12785, 6703, 6606, 117858] -> weights [2.81, 5.37, 5.45, 0.31]
+epoch 1: loss=2.2477 val_auprc=0.0380 val_vitals_mae=0.5658 val_onset_macro_f1=0.2510 best[risk, vitals, onset] (71s)
+epoch 2: loss=2.0150 val_auprc=0.0341 val_vitals_mae=0.5424 val_onset_macro_f1=0.2150 best[vitals] (65s)
+epoch 3: loss=1.8425 val_auprc=0.0373 val_vitals_mae=0.5390 val_onset_macro_f1=0.2454 best[vitals] (70s)
+epoch 4: loss=1.7248 val_auprc=0.0401 val_vitals_mae=0.5343 val_onset_macro_f1=0.2593 best[risk, vitals, onset] (59s)
+epoch 5: loss=1.6009 val_auprc=0.0389 val_vitals_mae=0.5314 val_onset_macro_f1=0.2554 best[vitals] (73s)
+epoch 6: loss=1.5191 val_auprc=0.0377 val_vitals_mae=0.5354 val_onset_macro_f1=0.2542 best[-] (68s)
+epoch 7: loss=1.4407 val_auprc=0.0372 val_vitals_mae=0.5290 val_onset_macro_f1=0.2519 best[vitals] (68s)
+epoch 8: loss=1.3739 val_auprc=0.0363 val_vitals_mae=0.5321 val_onset_macro_f1=0.2328 best[-] (67s)
+epoch 9: loss=1.3198 val_auprc=0.0386 val_vitals_mae=0.5252 val_onset_macro_f1=0.2429 best[vitals] (65s)
+epoch 10: loss=1.2747 val_auprc=0.0414 val_vitals_mae=0.5250 val_onset_macro_f1=0.2524 best[risk] (64s)
+epoch 11: loss=1.2411 val_auprc=0.0440 val_vitals_mae=0.5271 val_onset_macro_f1=0.2642 best[risk, onset] (64s)
+epoch 12: loss=1.2003 val_auprc=0.0384 val_vitals_mae=0.5268 val_onset_macro_f1=0.2506 best[-] (64s)
+epoch 13: loss=1.1863 val_auprc=0.0434 val_vitals_mae=0.5237 val_onset_macro_f1=0.2650 best[vitals] (64s)
+epoch 14: loss=1.1498 val_auprc=0.0399 val_vitals_mae=0.5267 val_onset_macro_f1=0.2573 best[-] (63s)
+epoch 15: loss=1.1243 val_auprc=0.0432 val_vitals_mae=0.5248 val_onset_macro_f1=0.2679 best[onset] (64s)
+epoch 16: loss=1.1091 val_auprc=0.0445 val_vitals_mae=0.5238 val_onset_macro_f1=0.2559 best[-] (64s)
+epoch 17: loss=1.0856 val_auprc=0.0426 val_vitals_mae=0.5203 val_onset_macro_f1=0.2703 best[vitals, onset] (64s)
+epoch 18: loss=1.0704 val_auprc=0.0419 val_vitals_mae=0.5197 val_onset_macro_f1=0.2619 best[-] (66s)
+epoch 19: loss=1.0503 val_auprc=0.0404 val_vitals_mae=0.5191 val_onset_macro_f1=0.2717 best[vitals, onset] (68s)
+epoch 20: loss=1.0400 val_auprc=0.0394 val_vitals_mae=0.5227 val_onset_macro_f1=0.2715 best[-] (64s)
+epoch 21: loss=1.0256 val_auprc=0.0416 val_vitals_mae=0.5254 val_onset_macro_f1=0.2675 best[-] (64s)
+epoch 22: loss=1.0226 val_auprc=0.0377 val_vitals_mae=0.5217 val_onset_macro_f1=0.2694 best[-] (65s)
+epoch 23: loss=1.0075 val_auprc=0.0417 val_vitals_mae=0.5185 val_onset_macro_f1=0.2660 best[-] (71s)
+epoch 24: loss=0.9957 val_auprc=0.0381 val_vitals_mae=0.5197 val_onset_macro_f1=0.2659 best[-] (75s)
+early stopping: no task improved for 5 epochs
+done in 1820s -> results/pre_onset/gat_clinical_prior/seed0

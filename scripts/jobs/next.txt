@@ -1,0 +1,42 @@
+# name | config | seed | overrides          (per-task protocol; run with scripts/run_queue.sh)
+
+# 1. Core result + graph ablation: 3 seeds each (seed 0 of the first four already exists)
+gat_none           | configs/experiments/gat_none.yaml           | 0 |
+transformer        | configs/experiments/transformer.yaml        | 1 |
+gat_transformer    | configs/experiments/gat_transformer.yaml    | 1 |
+gat_none           | configs/experiments/gat_none.yaml           | 1 |
+gat_clinical_prior | configs/experiments/gat_clinical_prior.yaml | 1 |
+gat_correlation    | configs/experiments/gat_correlation.yaml    | 1 |
+transformer        | configs/experiments/transformer.yaml        | 2 |
+gat_transformer    | configs/experiments/gat_transformer.yaml    | 2 |
+gat_none           | configs/experiments/gat_none.yaml           | 2 |
+gat_clinical_prior | configs/experiments/gat_clinical_prior.yaml | 2 |
+gat_correlation    | configs/experiments/gat_correlation.yaml    | 2 |
+
+# 2. Multi-task vs single-task (seed 0)
+transformer_risk_only      | configs/experiments/transformer.yaml     | 0 | train.tasks=[risk]
+gat_transformer_risk_only  | configs/experiments/gat_transformer.yaml | 0 | train.tasks=[risk]
+transformer_vitals_only    | configs/experiments/transformer.yaml     | 0 | train.tasks=[vitals]
+gat_transformer_vitals_only| configs/experiments/gat_transformer.yaml | 0 | train.tasks=[vitals]
+
+# 3. Lookback 12 / 48 h (24 h = the main runs)
+transformer_lb12      | configs/experiments/transformer.yaml     | 0 | data.lookback=12
+gat_transformer_lb12  | configs/experiments/gat_transformer.yaml | 0 | data.lookback=12
+transformer_lb48      | configs/experiments/transformer.yaml     | 0 | data.lookback=48
+gat_transformer_lb48  | configs/experiments/gat_transformer.yaml | 0 | data.lookback=48
+
+# 4. Input ablations: mask, delta, static
+transformer_nomask        | configs/experiments/transformer.yaml     | 0 | data.use_mask=false
+gat_transformer_nomask    | configs/experiments/gat_transformer.yaml | 0 | data.use_mask=false
+transformer_nodelta       | configs/experiments/transformer.yaml     | 0 | data.use_delta=false
+gat_transformer_nodelta   | configs/experiments/gat_transformer.yaml | 0 | data.use_delta=false
+transformer_nostatic      | configs/experiments/transformer.yaml     | 0 | data.use_static=false
+gat_transformer_nostatic  | configs/experiments/gat_transformer.yaml | 0 | data.use_static=false
+
+# 5. GATv2 (query-dependent attention) and density-matched random graph, 3 seeds each
+gatv2      | configs/experiments/gatv2.yaml      | 0 |
+gat_random | configs/experiments/gat_random.yaml | 0 |
+gatv2      | configs/experiments/gatv2.yaml      | 1 |
+gat_random | configs/experiments/gat_random.yaml | 1 |
+gatv2      | configs/experiments/gatv2.yaml      | 2 |
+gat_random | configs/experiments/gat_random.yaml | 2 |

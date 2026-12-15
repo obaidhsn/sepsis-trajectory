@@ -1,0 +1,1836 @@
+{
+ "runs": [
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 0,
+   "snapshot": "risk",
+   "epoch": 11,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7119601013653057,
+   "auroc_graph_ablated": 0.7193405068637411,
+   "auprc": 0.394429100156674,
+   "auprc_graph_ablated": 0.3925586008307467,
+   "vitals_mae_norm": 0.5517264604568481,
+   "vitals_mae_norm_graph_ablated": 0.5814211368560791,
+   "L1_pre_onset_entropy": 0.9097587466239929,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.38335561497326204,
+   "L1_non_septic_entropy": 0.9194110035896301,
+   "L1_non_septic_spearman_recv_vs_observed": 0.3419117647058824,
+   "L1_top_changes_pre_onset": [
+    "O2Sat->Resp +0.052",
+    "Resp->Resp +0.039",
+    "pH->Resp +0.038",
+    "BaseExcess->Resp +0.038",
+    "HCO3->Resp +0.029",
+    "SBP->HR +0.027",
+    "pH->Glucose -0.027",
+    "FiO2->Resp +0.027"
+   ],
+   "L2_pre_onset_entropy": 0.9698274731636047,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.2717245989304813,
+   "L2_non_septic_entropy": 0.9680269360542297,
+   "L2_non_septic_spearman_recv_vs_observed": 0.18014705882352944,
+   "L2_top_changes_pre_onset": [
+    "PaCO2->Resp -0.055",
+    "FiO2->Resp -0.054",
+    "HCO3->Resp -0.053",
+    "SaO2->Resp -0.053",
+    "BaseExcess->Resp -0.052",
+    "pH->Resp -0.051",
+    "O2Sat->Resp -0.050",
+    "Resp->Resp -0.044"
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 0,
+   "snapshot": "vitals",
+   "epoch": 19,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7134043895196311,
+   "auroc_graph_ablated": 0.717185354499481,
+   "auprc": 0.4067157271601612,
+   "auprc_graph_ablated": 0.39287233602807925,
+   "vitals_mae_norm": 0.5438436269760132,
+   "vitals_mae_norm_graph_ablated": 0.5777432918548584,
+   "L1_pre_onset_entropy": 0.9181748032569885,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.4107620320855615,
+   "L1_non_septic_entropy": 0.9275877475738525,
+   "L1_non_septic_spearman_recv_vs_observed": 0.37165775401069523,
+   "L1_top_changes_pre_onset": [
+    "O2Sat->Resp +0.050",
+    "Resp->Resp +0.034",
+    "pH->Resp +0.034",
+    "BaseExcess->Resp +0.033",
+    "MAP->HR +0.030",
+    "SBP->HR +0.029",
+    "Potassium->Potassium -0.026",
+    "HR->HR +0.026"
+   ],
+   "L2_pre_onset_entropy": 0.963343620300293,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.2125668449197861,
+   "L2_non_septic_entropy": 0.9600394368171692,
+   "L2_non_septic_spearman_recv_vs_observed": 0.08656417112299465,
+   "L2_top_changes_pre_onset": [
+    "PaCO2->Resp -0.055",
+    "FiO2->Resp -0.055",
+    "SaO2->Resp -0.055",
+    "HCO3->Resp -0.053",
+    "BaseExcess->Resp -0.052",
+    "pH->Resp -0.052",
+    "O2Sat->Resp -0.047",
+    "Resp->Resp -0.046"
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 1,
+   "snapshot": "risk",
+   "epoch": 20,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7137127834153856,
+   "auroc_graph_ablated": 0.7174638044178007,
+   "auprc": 0.40141690105895717,
+   "auprc_graph_ablated": 0.38982931640356017,
+   "vitals_mae_norm": 0.5428831577301025,
+   "vitals_mae_norm_graph_ablated": 0.5771157741546631,
+   "L1_pre_onset_entropy": 0.9138100743293762,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.37433155080213903,
+   "L1_non_septic_entropy": 0.9284175634384155,
+   "L1_non_septic_spearman_recv_vs_observed": 0.38836898395721925,
+   "L1_top_changes_pre_onset": [
+    "FiO2->Resp +0.062",
+    "pH->Resp +0.062",
+    "BaseExcess->Resp +0.059",
+    "SaO2->Resp +0.057",
+    "PaCO2->Resp +0.056",
+    "Resp->Resp +0.054",
+    "O2Sat->Resp +0.053",
+    "HCO3->Resp +0.048"
+   ],
+   "L2_pre_onset_entropy": 0.9888257384300232,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.27907754010695185,
+   "L2_non_septic_entropy": 0.9889340400695801,
+   "L2_non_septic_spearman_recv_vs_observed": 0.22627005347593582,
+   "L2_top_changes_pre_onset": [
+    "Phosphate->BUN -0.020",
+    "Calcium->BUN -0.020",
+    "Potassium->BUN -0.020",
+    "Creatinine->BUN -0.019",
+    "Chloride->BUN -0.019",
+    "BUN->BUN -0.019",
+    "MAP->SBP +0.019",
+    "DBP->SBP +0.019"
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 1,
+   "snapshot": "vitals",
+   "epoch": 19,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7099797287994313,
+   "auroc_graph_ablated": 0.7140353643606431,
+   "auprc": 0.4046944830735833,
+   "auprc_graph_ablated": 0.3878906505651512,
+   "vitals_mae_norm": 0.5431258678436279,
+   "vitals_mae_norm_graph_ablated": 0.5803478360176086,
+   "L1_pre_onset_entropy": 0.9186719655990601,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.3733288770053476,
+   "L1_non_septic_entropy": 0.9314140677452087,
+   "L1_non_septic_spearman_recv_vs_observed": 0.3770053475935829,
+   "L1_top_changes_pre_onset": [
+    "pH->Resp +0.056",
+    "FiO2->Resp +0.055",
+    "BaseExcess->Resp +0.054",
+    "SaO2->Resp +0.051",
+    "PaCO2->Resp +0.051",
+    "O2Sat->Resp +0.046",
+    "Resp->Resp +0.043",
+    "HCO3->Resp +0.043"
+   ],
+   "L2_pre_onset_entropy": 0.989564836025238,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.2459893048128342,
+   "L2_non_septic_entropy": 0.9886364936828613,
+   "L2_non_septic_spearman_recv_vs_observed": 0.26938502673796794,
+   "L2_top_changes_pre_onset": [
+    "WBC->Temp -0.020",
+    "Potassium->HCO3 +0.019",
+    "BUN->BUN -0.019",
+    "Calcium->BUN -0.018",
+    "Potassium->BUN -0.018",
+    "Phosphate->HCO3 +0.018",
+    "Phosphate->BUN -0.018",
+    "TroponinI->Lactate +0.018"
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 2,
+   "snapshot": "risk",
+   "epoch": 14,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7280614722529222,
+   "auroc_graph_ablated": 0.7292581847646904,
+   "auprc": 0.40580828324599505,
+   "auprc_graph_ablated": 0.3956304146045875,
+   "vitals_mae_norm": 0.5539655089378357,
+   "vitals_mae_norm_graph_ablated": 0.5903310179710388,
+   "L1_pre_onset_entropy": 0.8649920225143433,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.4107620320855615,
+   "L1_non_septic_entropy": 0.8693217635154724,
+   "L1_non_septic_spearman_recv_vs_observed": 0.33589572192513373,
+   "L1_top_changes_pre_onset": [
+    "pH->Resp +0.071",
+    "O2Sat->O2Sat -0.071",
+    "BaseExcess->Resp +0.070",
+    "Resp->Resp +0.064",
+    "Resp->O2Sat -0.064",
+    "FiO2->Resp +0.063",
+    "O2Sat->Resp +0.062",
+    "SaO2->Resp +0.060"
+   ],
+   "L2_pre_onset_entropy": 0.9355320334434509,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.3054812834224599,
+   "L2_non_septic_entropy": 0.9259825944900513,
+   "L2_non_septic_spearman_recv_vs_observed": 0.268048128342246,
+   "L2_top_changes_pre_onset": [
+    "SaO2->Resp -0.044",
+    "HCO3->Resp -0.043",
+    "PaCO2->Resp -0.042",
+    "FiO2->Resp -0.041",
+    "BaseExcess->Resp -0.039",
+    "pH->Resp -0.039",
+    "O2Sat->Resp -0.035",
+    "Resp->Resp -0.030"
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "seed": 2,
+   "snapshot": "vitals",
+   "epoch": 27,
+   "split": "test_A",
+   "graph": "clinical_prior",
+   "edges": 229,
+   "auroc": 0.7188821023625855,
+   "auroc_graph_ablated": 0.7168420744164239,
+   "auprc": 0.41430684851989574,
+   "auprc_graph_ablated": 0.3952300792087677,
+   "vitals_mae_norm": 0.5396543145179749,
+   "vitals_mae_norm_graph_ablated": 0.5840157866477966,
+   "L1_pre_onset_entropy": 0.8801048994064331,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.3900401069518717,
+   "L1_non_septic_entropy": 0.8822094798088074,
+   "L1_non_septic_spearman_recv_vs_observed": 0.3412433155080214,
+   "L1_top_changes_pre_onset": [
+    "O2Sat->O2Sat -0.061",
+    "pH->Resp +0.055",
+    "BaseExcess->Resp +0.054",
+    "Lactate->MAP -0.053",
+    "Resp->O2Sat -0.051",
+    "Resp->Resp +0.051",
+    "MAP->MAP -0.051",
+    "SaO2->O2Sat -0.050"
+   ],
+   "L2_pre_onset_entropy": 0.9337208867073059,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.3161764705882353,
+   "L2_non_septic_entropy": 0.925925076007843,
+   "L2_non_septic_spearman_recv_vs_observed": 0.2446524064171123,
+   "L2_top_changes_pre_onset": [
+    "SaO2->Resp -0.044",
+    "PaCO2->Resp -0.043",
+    "FiO2->Resp -0.043",
+    "HCO3->Resp -0.040",
+    "BaseExcess->Resp -0.038",
+    "pH->Resp -0.038",
+    "O2Sat->Resp -0.035",
+    "FiO2->FiO2 +0.032"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 0,
+   "snapshot": "risk",
+   "epoch": 16,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7163443648109076,
+   "auroc_graph_ablated": 0.7197178591230636,
+   "auprc": 0.40624895544116496,
+   "auprc_graph_ablated": 0.3966374968541738,
+   "vitals_mae_norm": 0.5457201600074768,
+   "vitals_mae_norm_graph_ablated": 0.5767243504524231,
+   "L1_pre_onset_entropy": 0.940875232219696,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.24820212726275623,
+   "L1_non_septic_entropy": 0.9437810778617859,
+   "L1_non_septic_spearman_recv_vs_observed": 0.16992814103703527,
+   "L1_top_changes_pre_onset": [
+    "FiO2->Lactate -0.088",
+    "FiO2->FiO2 +0.088",
+    "Lactate->FiO2 +0.051",
+    "Platelets->WBC +0.040",
+    "PTT->Fibrinogen -0.035",
+    "Bilirubin_total->Bilirubin_direct -0.033",
+    "Platelets->Bilirubin_direct -0.030",
+    "Bilirubin_direct->Bilirubin_direct -0.029"
+   ],
+   "L2_pre_onset_entropy": 0.9769278168678284,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.06322129656692847,
+   "L2_non_septic_entropy": 0.9794288277626038,
+   "L2_non_septic_spearman_recv_vs_observed": 0.037798976254301155,
+   "L2_top_changes_pre_onset": [
+    "Temp->HR -0.051",
+    "Temp->Lactate +0.043",
+    "Glucose->Lactate +0.040",
+    "Glucose->Glucose -0.040",
+    "Calcium->Bilirubin_total +0.037",
+    "HR->Temp +0.035",
+    "HCO3->Lactate +0.035",
+    "AST->AST -0.033"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 0,
+   "snapshot": "vitals",
+   "epoch": 29,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7058326914274871,
+   "auroc_graph_ablated": 0.7113959917166237,
+   "auprc": 0.4050205481664321,
+   "auprc_graph_ablated": 0.39939265523270884,
+   "vitals_mae_norm": 0.5403990149497986,
+   "vitals_mae_norm_graph_ablated": 0.5766700506210327,
+   "L1_pre_onset_entropy": 0.9251766204833984,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.2655963464240276,
+   "L1_non_septic_entropy": 0.9308342933654785,
+   "L1_non_septic_spearman_recv_vs_observed": 0.17962876326159044,
+   "L1_top_changes_pre_onset": [
+    "FiO2->FiO2 +0.114",
+    "FiO2->Lactate -0.114",
+    "Lactate->FiO2 +0.055",
+    "Platelets->WBC +0.046",
+    "PTT->Fibrinogen -0.042",
+    "Bilirubin_total->Bilirubin_direct -0.037",
+    "Platelets->Bilirubin_direct -0.036",
+    "AST->Lactate +0.035"
+   ],
+   "L2_pre_onset_entropy": 0.9538111090660095,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.10135477703586947,
+   "L2_non_septic_entropy": 0.9513124227523804,
+   "L2_non_septic_spearman_recv_vs_observed": 0.05887274177661065,
+   "L2_top_changes_pre_onset": [
+    "Temp->HR -0.055",
+    "Lactate->Temp -0.044",
+    "Fibrinogen->Temp -0.043",
+    "Temp->Lactate +0.041",
+    "DBP->DBP -0.032",
+    "HR->Temp +0.030",
+    "HR->HR -0.030",
+    "SBP->DBP -0.028"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 1,
+   "snapshot": "risk",
+   "epoch": 28,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7145606921977739,
+   "auroc_graph_ablated": 0.7186169091954409,
+   "auprc": 0.4042494245032326,
+   "auprc_graph_ablated": 0.40389823787758283,
+   "vitals_mae_norm": 0.5380303859710693,
+   "vitals_mae_norm_graph_ablated": 0.5771043300628662,
+   "L1_pre_onset_entropy": 0.9047120809555054,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.2876736245902565,
+   "L1_non_septic_entropy": 0.9125182628631592,
+   "L1_non_septic_spearman_recv_vs_observed": 0.20471657935957793,
+   "L1_top_changes_pre_onset": [
+    "FiO2->FiO2 +0.105",
+    "FiO2->Lactate -0.105",
+    "Lactate->FiO2 +0.073",
+    "AST->Lactate +0.049",
+    "PTT->BaseExcess +0.047",
+    "BUN->BaseExcess +0.040",
+    "Creatinine->Potassium -0.037",
+    "PTT->Fibrinogen -0.036"
+   ],
+   "L2_pre_onset_entropy": 0.9372859001159668,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.09700622224555162,
+   "L2_non_septic_entropy": 0.9417509436607361,
+   "L2_non_septic_spearman_recv_vs_observed": 0.05318617012773348,
+   "L2_top_changes_pre_onset": [
+    "Temp->Lactate +0.047",
+    "PTT->Lactate +0.037",
+    "PTT->BaseExcess -0.036",
+    "Glucose->Glucose -0.033",
+    "Glucose->Lactate +0.033",
+    "Lactate->Lactate +0.032",
+    "Temp->HR -0.031",
+    "AST->Lactate +0.031"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 1,
+   "snapshot": "vitals",
+   "epoch": 28,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7145606921977739,
+   "auroc_graph_ablated": 0.7186169091954409,
+   "auprc": 0.4042494245032326,
+   "auprc_graph_ablated": 0.40389823787758283,
+   "vitals_mae_norm": 0.5380303859710693,
+   "vitals_mae_norm_graph_ablated": 0.5771043300628662,
+   "L1_pre_onset_entropy": 0.9047120809555054,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.2876736245902565,
+   "L1_non_septic_entropy": 0.9125182628631592,
+   "L1_non_septic_spearman_recv_vs_observed": 0.20471657935957793,
+   "L1_top_changes_pre_onset": [
+    "FiO2->FiO2 +0.105",
+    "FiO2->Lactate -0.105",
+    "Lactate->FiO2 +0.073",
+    "AST->Lactate +0.049",
+    "PTT->BaseExcess +0.047",
+    "BUN->BaseExcess +0.040",
+    "Creatinine->Potassium -0.037",
+    "PTT->Fibrinogen -0.036"
+   ],
+   "L2_pre_onset_entropy": 0.9372859001159668,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.09700622224555162,
+   "L2_non_septic_entropy": 0.9417509436607361,
+   "L2_non_septic_spearman_recv_vs_observed": 0.05318617012773348,
+   "L2_top_changes_pre_onset": [
+    "Temp->Lactate +0.047",
+    "PTT->Lactate +0.037",
+    "PTT->BaseExcess -0.036",
+    "Glucose->Glucose -0.033",
+    "Glucose->Lactate +0.033",
+    "Lactate->Lactate +0.032",
+    "Temp->HR -0.031",
+    "AST->Lactate +0.031"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 2,
+   "snapshot": "risk",
+   "epoch": 16,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7199326417495563,
+   "auroc_graph_ablated": 0.7163434345125795,
+   "auprc": 0.397634955370023,
+   "auprc_graph_ablated": 0.3739166995923976,
+   "vitals_mae_norm": 0.548838198184967,
+   "vitals_mae_norm_graph_ablated": 0.586179792881012,
+   "L1_pre_onset_entropy": 0.9302407503128052,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.20170604142781942,
+   "L1_non_septic_entropy": 0.9318040013313293,
+   "L1_non_septic_spearman_recv_vs_observed": 0.11640746669466197,
+   "L1_top_changes_pre_onset": [
+    "AST->Lactate +0.039",
+    "Bilirubin_total->Calcium +0.039",
+    "AST->Fibrinogen -0.036",
+    "Lactate->FiO2 +0.035",
+    "Creatinine->Potassium -0.034",
+    "PTT->Fibrinogen -0.033",
+    "Platelets->Bilirubin_direct -0.030",
+    "Platelets->Platelets +0.029"
+   ],
+   "L2_pre_onset_entropy": 0.9609621167182922,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.0916541548113143,
+   "L2_non_septic_entropy": 0.9571990966796875,
+   "L2_non_septic_spearman_recv_vs_observed": 0.013380168585593329,
+   "L2_top_changes_pre_onset": [
+    "FiO2->Lactate -0.050",
+    "FiO2->FiO2 +0.050",
+    "Temp->Fibrinogen -0.043",
+    "PTT->BaseExcess -0.030",
+    "PaCO2->BaseExcess -0.029",
+    "AST->Fibrinogen -0.029",
+    "Resp->HR +0.028",
+    "Resp->Resp -0.028"
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "seed": 2,
+   "snapshot": "vitals",
+   "epoch": 27,
+   "split": "test_A",
+   "graph": "correlation",
+   "edges": 149,
+   "auroc": 0.7135168393300364,
+   "auroc_graph_ablated": 0.7147161683058523,
+   "auprc": 0.3923065592196974,
+   "auprc_graph_ablated": 0.37686546558019396,
+   "vitals_mae_norm": 0.5407965183258057,
+   "vitals_mae_norm_graph_ablated": 0.5828773975372314,
+   "L1_pre_onset_entropy": 0.9238369464874268,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.19969901613998042,
+   "L1_non_septic_entropy": 0.9271629452705383,
+   "L1_non_septic_spearman_recv_vs_observed": 0.11406593719218312,
+   "L1_top_changes_pre_onset": [
+    "Lactate->FiO2 +0.051",
+    "Bilirubin_total->Calcium +0.048",
+    "AST->Lactate +0.044",
+    "FiO2->Lactate -0.040",
+    "FiO2->FiO2 +0.040",
+    "PTT->Fibrinogen -0.040",
+    "AST->Fibrinogen -0.036",
+    "Platelets->Platelets +0.034"
+   ],
+   "L2_pre_onset_entropy": 0.9693935513496399,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.12644259313385695,
+   "L2_non_septic_entropy": 0.9628856182098389,
+   "L2_non_septic_spearman_recv_vs_observed": 0.055862203844852146,
+   "L2_top_changes_pre_onset": [
+    "FiO2->FiO2 +0.058",
+    "FiO2->Lactate -0.058",
+    "PaCO2->BaseExcess -0.058",
+    "PTT->BaseExcess -0.054",
+    "PTT->PTT +0.048",
+    "Temp->Fibrinogen -0.046",
+    "PaCO2->PaCO2 +0.044",
+    "pH->BaseExcess -0.042"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 0,
+   "snapshot": "risk",
+   "epoch": 11,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7265945080768501,
+   "auroc_graph_ablated": 0.7264891517911964,
+   "auprc": 0.4125169978997242,
+   "auprc_graph_ablated": 0.3974940981255397,
+   "vitals_mae_norm": 0.5549730658531189,
+   "vitals_mae_norm_graph_ablated": 0.5822055339813232,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 0,
+   "snapshot": "vitals",
+   "epoch": 17,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7249564852957047,
+   "auroc_graph_ablated": 0.724447321392024,
+   "auprc": 0.40909209783959577,
+   "auprc_graph_ablated": 0.3880558988629008,
+   "vitals_mae_norm": 0.5431041121482849,
+   "vitals_mae_norm_graph_ablated": 0.5784570574760437,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 1,
+   "snapshot": "risk",
+   "epoch": 6,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7379962443856496,
+   "auroc_graph_ablated": 0.7389181700287648,
+   "auprc": 0.41908382461519644,
+   "auprc_graph_ablated": 0.4142317824864461,
+   "vitals_mae_norm": 0.5527780652046204,
+   "vitals_mae_norm_graph_ablated": 0.5725096464157104,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 1,
+   "snapshot": "vitals",
+   "epoch": 15,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7175681722614808,
+   "auroc_graph_ablated": 0.713491197982369,
+   "auprc": 0.40406273111710617,
+   "auprc_graph_ablated": 0.39120293565949393,
+   "vitals_mae_norm": 0.5462081432342529,
+   "vitals_mae_norm_graph_ablated": 0.5792520642280579,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 2,
+   "snapshot": "risk",
+   "epoch": 27,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7176829478177061,
+   "auroc_graph_ablated": 0.7169960387897192,
+   "auprc": 0.4174607893373921,
+   "auprc_graph_ablated": 0.4097036711996058,
+   "vitals_mae_norm": 0.537894606590271,
+   "vitals_mae_norm_graph_ablated": 0.5798206925392151,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "seed": 2,
+   "snapshot": "vitals",
+   "epoch": 28,
+   "split": "test_A",
+   "graph": "none",
+   "edges": 33,
+   "auroc": 0.7192325922576852,
+   "auroc_graph_ablated": 0.716824456891836,
+   "auprc": 0.40927165725360526,
+   "auprc_graph_ablated": 0.39215849635911293,
+   "vitals_mae_norm": 0.5370518565177917,
+   "vitals_mae_norm_graph_ablated": 0.5784280300140381,
+   "L1_pre_onset_entropy": NaN,
+   "L1_non_septic_entropy": NaN,
+   "L1_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ],
+   "L2_pre_onset_entropy": NaN,
+   "L2_non_septic_entropy": NaN,
+   "L2_top_changes_pre_onset": [
+    "HR->HR +0.000",
+    "Lactate->Phosphate +0.000",
+    "Lactate->Potassium +0.000",
+    "Lactate->Bilirubin_total +0.000",
+    "Lactate->TroponinI +0.000",
+    "Lactate->Hct +0.000",
+    "Lactate->Hgb +0.000",
+    "Lactate->PTT +0.000"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 0,
+   "snapshot": "risk",
+   "epoch": 22,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.7135766691412602,
+   "auroc_graph_ablated": 0.7198078654863042,
+   "auprc": 0.42340804660757225,
+   "auprc_graph_ablated": 0.4069016741353042,
+   "vitals_mae_norm": 0.5479453206062317,
+   "vitals_mae_norm_graph_ablated": 0.5842061638832092,
+   "L1_pre_onset_entropy": 0.8316347599029541,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.6828208556149733,
+   "L1_non_septic_entropy": 0.8416973352432251,
+   "L1_non_septic_spearman_recv_vs_observed": 0.6483957219251337,
+   "L1_top_changes_pre_onset": [
+    "Glucose->FiO2 +0.132",
+    "Hct->FiO2 +0.105",
+    "pH->FiO2 +0.102",
+    "Alkalinephos->BUN +0.066",
+    "PTT->SaO2 -0.058",
+    "Alkalinephos->Fibrinogen -0.056",
+    "Glucose->SaO2 -0.054",
+    "Bilirubin_total->Phosphate +0.040"
+   ],
+   "L2_pre_onset_entropy": 0.982197642326355,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.3803475935828877,
+   "L2_non_septic_entropy": 0.9815497994422913,
+   "L2_non_septic_spearman_recv_vs_observed": 0.33522727272727276,
+   "L2_top_changes_pre_onset": [
+    "Phosphate->AST -0.034",
+    "SaO2->AST -0.030",
+    "Potassium->Lactate -0.026",
+    "Lactate->Lactate -0.026",
+    "Magnesium->TroponinI -0.025",
+    "Glucose->Lactate -0.025",
+    "Hct->AST -0.024",
+    "WBC->SaO2 -0.024"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 0,
+   "snapshot": "vitals",
+   "epoch": 27,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.7145802866063089,
+   "auroc_graph_ablated": 0.719394813028642,
+   "auprc": 0.42652908994891786,
+   "auprc_graph_ablated": 0.4075941816612363,
+   "vitals_mae_norm": 0.5418828129768372,
+   "vitals_mae_norm_graph_ablated": 0.5797538161277771,
+   "L1_pre_onset_entropy": 0.8231905698776245,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.7052139037433156,
+   "L1_non_septic_entropy": 0.8331431746482849,
+   "L1_non_septic_spearman_recv_vs_observed": 0.6567513368983958,
+   "L1_top_changes_pre_onset": [
+    "Glucose->FiO2 +0.141",
+    "Hct->FiO2 +0.118",
+    "pH->FiO2 +0.113",
+    "Alkalinephos->BUN +0.068",
+    "Glucose->SaO2 -0.061",
+    "Alkalinephos->Fibrinogen -0.058",
+    "PTT->SaO2 -0.058",
+    "Hct->Hct -0.046"
+   ],
+   "L2_pre_onset_entropy": 0.9771305322647095,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.3810160427807487,
+   "L2_non_septic_entropy": 0.9783291816711426,
+   "L2_non_septic_spearman_recv_vs_observed": 0.33589572192513373,
+   "L2_top_changes_pre_onset": [
+    "Phosphate->AST -0.033",
+    "PTT->SaO2 -0.032",
+    "Creatinine->PTT +0.031",
+    "SaO2->PTT +0.028",
+    "Potassium->Lactate -0.027",
+    "SaO2->AST -0.027",
+    "Magnesium->TroponinI -0.026",
+    "Lactate->Lactate -0.026"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 1,
+   "snapshot": "risk",
+   "epoch": 26,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.7037792904428593,
+   "auroc_graph_ablated": 0.7077084054314537,
+   "auprc": 0.4016133082698533,
+   "auprc_graph_ablated": 0.3968014913648554,
+   "vitals_mae_norm": 0.5459468960762024,
+   "vitals_mae_norm_graph_ablated": 0.5856987237930298,
+   "L1_pre_onset_entropy": 0.7289620041847229,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.6975267379679144,
+   "L1_non_septic_entropy": 0.7643169164657593,
+   "L1_non_septic_spearman_recv_vs_observed": 0.6417112299465242,
+   "L1_top_changes_pre_onset": [
+    "Phosphate->FiO2 +0.122",
+    "Bilirubin_direct->FiO2 +0.119",
+    "FiO2->FiO2 +0.106",
+    "Phosphate->SaO2 -0.059",
+    "SBP->Resp +0.059",
+    "SaO2->Resp +0.057",
+    "MAP->Resp +0.052",
+    "FiO2->Bilirubin_direct -0.045"
+   ],
+   "L2_pre_onset_entropy": 0.9226923584938049,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.2750668449197861,
+   "L2_non_septic_entropy": 0.9157449007034302,
+   "L2_non_septic_spearman_recv_vs_observed": 0.23930481283422458,
+   "L2_top_changes_pre_onset": [
+    "DBP->Resp -0.057",
+    "PaCO2->Resp -0.055",
+    "HCO3->Resp -0.046",
+    "Resp->Resp -0.045",
+    "SaO2->Resp -0.044",
+    "SBP->Resp -0.040",
+    "Chloride->Resp -0.034",
+    "FiO2->PaCO2 +0.033"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 1,
+   "snapshot": "vitals",
+   "epoch": 25,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.6964922636391038,
+   "auroc_graph_ablated": 0.703145524706863,
+   "auprc": 0.38099552046583646,
+   "auprc_graph_ablated": 0.3786512615991683,
+   "vitals_mae_norm": 0.543026864528656,
+   "vitals_mae_norm_graph_ablated": 0.5849255919456482,
+   "L1_pre_onset_entropy": 0.7245150804519653,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.7095588235294118,
+   "L1_non_septic_entropy": 0.7592934370040894,
+   "L1_non_septic_spearman_recv_vs_observed": 0.6280080213903744,
+   "L1_top_changes_pre_onset": [
+    "Phosphate->FiO2 +0.116",
+    "Bilirubin_direct->FiO2 +0.115",
+    "FiO2->FiO2 +0.102",
+    "Phosphate->SaO2 -0.061",
+    "SaO2->Resp +0.056",
+    "SBP->Resp +0.055",
+    "MAP->Resp +0.050",
+    "FiO2->Bilirubin_direct -0.047"
+   ],
+   "L2_pre_onset_entropy": 0.9252950549125671,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.2700534759358289,
+   "L2_non_septic_entropy": 0.9192922115325928,
+   "L2_non_septic_spearman_recv_vs_observed": 0.24298128342245992,
+   "L2_top_changes_pre_onset": [
+    "PaCO2->Resp -0.056",
+    "DBP->Resp -0.054",
+    "Resp->Resp -0.053",
+    "HCO3->Resp -0.051",
+    "SBP->Resp -0.045",
+    "SaO2->Resp -0.042",
+    "Chloride->Resp -0.041",
+    "MAP->Resp -0.039"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 2,
+   "snapshot": "risk",
+   "epoch": 20,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.7273972392466816,
+   "auroc_graph_ablated": 0.7250105588860236,
+   "auprc": 0.4253807197934755,
+   "auprc_graph_ablated": 0.3921062941566097,
+   "vitals_mae_norm": 0.5431762933731079,
+   "vitals_mae_norm_graph_ablated": 0.5852441191673279,
+   "L1_pre_onset_entropy": 0.8037958145141602,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.714572192513369,
+   "L1_non_septic_entropy": 0.8185487985610962,
+   "L1_non_septic_spearman_recv_vs_observed": 0.6921791443850267,
+   "L1_top_changes_pre_onset": [
+    "Alkalinephos->FiO2 +0.066",
+    "Fibrinogen->FiO2 +0.061",
+    "Calcium->FiO2 +0.053",
+    "Creatinine->FiO2 +0.044",
+    "TroponinI->BaseExcess +0.039",
+    "Hct->Resp +0.036",
+    "Fibrinogen->Bilirubin_direct -0.031",
+    "Fibrinogen->pH +0.031"
+   ],
+   "L2_pre_onset_entropy": 0.9336905479431152,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.4107620320855615,
+   "L2_non_septic_entropy": 0.9168246984481812,
+   "L2_non_septic_spearman_recv_vs_observed": 0.4137700534759359,
+   "L2_top_changes_pre_onset": [
+    "Magnesium->FiO2 +0.057",
+    "FiO2->O2Sat -0.053",
+    "BaseExcess->Resp -0.047",
+    "Calcium->FiO2 +0.043",
+    "Fibrinogen->FiO2 +0.039",
+    "BUN->Hgb -0.038",
+    "Phosphate->O2Sat -0.038",
+    "Hgb->SBP -0.036"
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "seed": 2,
+   "snapshot": "vitals",
+   "epoch": 24,
+   "split": "test_A",
+   "graph": "random",
+   "edges": 229,
+   "auroc": 0.7308537626846178,
+   "auroc_graph_ablated": 0.7294250570272875,
+   "auprc": 0.4175752184179834,
+   "auprc_graph_ablated": 0.4007046470420656,
+   "vitals_mae_norm": 0.5418412685394287,
+   "vitals_mae_norm_graph_ablated": 0.5867742300033569,
+   "L1_pre_onset_entropy": 0.787473738193512,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.7199197860962567,
+   "L1_non_septic_entropy": 0.8040497899055481,
+   "L1_non_septic_spearman_recv_vs_observed": 0.7072192513368984,
+   "L1_top_changes_pre_onset": [
+    "Fibrinogen->FiO2 +0.082",
+    "Alkalinephos->FiO2 +0.080",
+    "Calcium->FiO2 +0.063",
+    "Creatinine->FiO2 +0.052",
+    "Alkalinephos->Alkalinephos -0.036",
+    "Chloride->O2Sat +0.033",
+    "Fibrinogen->Fibrinogen -0.030",
+    "Fibrinogen->Bilirubin_direct -0.030"
+   ],
+   "L2_pre_onset_entropy": 0.8881138563156128,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.4943181818181819,
+   "L2_non_septic_entropy": 0.8747482299804688,
+   "L2_non_septic_spearman_recv_vs_observed": 0.5083556149732621,
+   "L2_top_changes_pre_onset": [
+    "Calcium->FiO2 +0.048",
+    "Magnesium->FiO2 +0.046",
+    "FiO2->O2Sat -0.044",
+    "Fibrinogen->FiO2 +0.044",
+    "BUN->Hgb -0.039",
+    "Creatinine->FiO2 +0.037",
+    "BaseExcess->Resp -0.036",
+    "Hgb->SBP -0.035"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 0,
+   "snapshot": "risk",
+   "epoch": 30,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.7268585965147304,
+   "auroc_graph_ablated": 0.732490622592853,
+   "auprc": 0.4206327912853324,
+   "auprc_graph_ablated": 0.40747137070165856,
+   "vitals_mae_norm": 0.5396254062652588,
+   "vitals_mae_norm_graph_ablated": 0.587784469127655,
+   "L1_pre_onset_entropy": 0.8595026135444641,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.8158422459893049,
+   "L1_non_septic_entropy": 0.856234073638916,
+   "L1_non_septic_spearman_recv_vs_observed": 0.8385695187165776,
+   "L1_prior": {
+    "prior_mass": 0.1740466058254242,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "Lactate->MAP",
+     "AST->MAP",
+     "Bilirubin_direct->MAP",
+     "TroponinI->MAP",
+     "Bilirubin_total->MAP",
+     "Alkalinephos->MAP",
+     "pH->MAP",
+     "Fibrinogen->MAP",
+     "Magnesium->MAP",
+     "PTT->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "SBP->MAP +0.013",
+    "MAP->MAP +0.011",
+    "Hct->MAP +0.010",
+    "O2Sat->MAP +0.010",
+    "Hgb->MAP +0.010",
+    "FiO2->O2Sat -0.010",
+    "Bilirubin_total->O2Sat -0.010",
+    "AST->O2Sat -0.010"
+   ],
+   "L2_pre_onset_entropy": 0.9069840908050537,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.886697860962567,
+   "L2_non_septic_entropy": 0.9148331880569458,
+   "L2_non_septic_spearman_recv_vs_observed": 0.814505347593583,
+   "L2_prior": {
+    "prior_mass": 0.17856839299201965,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.05000000074505806,
+    "top20_edges": [
+     "PTT->HR",
+     "HCO3->HR",
+     "BUN->HR",
+     "O2Sat->HR",
+     "pH->HR",
+     "BaseExcess->HR",
+     "Bilirubin_total->HR",
+     "FiO2->HR",
+     "Creatinine->HR",
+     "Fibrinogen->HR"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "MAP->Resp +0.017",
+    "HR->Resp +0.017",
+    "SBP->Resp +0.017",
+    "Temp->Resp +0.016",
+    "Temp->O2Sat -0.015",
+    "DBP->Resp +0.015",
+    "O2Sat->Resp +0.015",
+    "Creatinine->Resp +0.015"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 0,
+   "snapshot": "vitals",
+   "epoch": 30,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.7268585965147304,
+   "auroc_graph_ablated": 0.732490622592853,
+   "auprc": 0.4206327912853324,
+   "auprc_graph_ablated": 0.40747137070165856,
+   "vitals_mae_norm": 0.5396254062652588,
+   "vitals_mae_norm_graph_ablated": 0.587784469127655,
+   "L1_pre_onset_entropy": 0.8595026135444641,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.8158422459893049,
+   "L1_non_septic_entropy": 0.856234073638916,
+   "L1_non_septic_spearman_recv_vs_observed": 0.8385695187165776,
+   "L1_prior": {
+    "prior_mass": 0.1740466058254242,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "Lactate->MAP",
+     "AST->MAP",
+     "Bilirubin_direct->MAP",
+     "TroponinI->MAP",
+     "Bilirubin_total->MAP",
+     "Alkalinephos->MAP",
+     "pH->MAP",
+     "Fibrinogen->MAP",
+     "Magnesium->MAP",
+     "PTT->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "SBP->MAP +0.013",
+    "MAP->MAP +0.011",
+    "Hct->MAP +0.010",
+    "O2Sat->MAP +0.010",
+    "Hgb->MAP +0.010",
+    "FiO2->O2Sat -0.010",
+    "Bilirubin_total->O2Sat -0.010",
+    "AST->O2Sat -0.010"
+   ],
+   "L2_pre_onset_entropy": 0.9069840908050537,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.886697860962567,
+   "L2_non_septic_entropy": 0.9148331880569458,
+   "L2_non_septic_spearman_recv_vs_observed": 0.814505347593583,
+   "L2_prior": {
+    "prior_mass": 0.17856839299201965,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.05000000074505806,
+    "top20_edges": [
+     "PTT->HR",
+     "HCO3->HR",
+     "BUN->HR",
+     "O2Sat->HR",
+     "pH->HR",
+     "BaseExcess->HR",
+     "Bilirubin_total->HR",
+     "FiO2->HR",
+     "Creatinine->HR",
+     "Fibrinogen->HR"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "MAP->Resp +0.017",
+    "HR->Resp +0.017",
+    "SBP->Resp +0.017",
+    "Temp->Resp +0.016",
+    "Temp->O2Sat -0.015",
+    "DBP->Resp +0.015",
+    "O2Sat->Resp +0.015",
+    "Creatinine->Resp +0.015"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 1,
+   "snapshot": "risk",
+   "epoch": 22,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.7075854897648578,
+   "auroc_graph_ablated": 0.7117963688595659,
+   "auprc": 0.4030478484522997,
+   "auprc_graph_ablated": 0.395951956937309,
+   "vitals_mae_norm": 0.5431435704231262,
+   "vitals_mae_norm_graph_ablated": 0.5975366234779358,
+   "L1_pre_onset_entropy": 0.8294141888618469,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.7927807486631017,
+   "L1_non_septic_entropy": 0.8575964570045471,
+   "L1_non_septic_spearman_recv_vs_observed": 0.7870989304812834,
+   "L1_prior": {
+    "prior_mass": 0.1802920252084732,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "BUN->MAP",
+     "PTT->MAP",
+     "Calcium->MAP",
+     "Alkalinephos->MAP",
+     "Bilirubin_total->MAP",
+     "Lactate->MAP",
+     "TroponinI->MAP",
+     "AST->MAP",
+     "Potassium->MAP",
+     "Platelets->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "Fibrinogen->Resp +0.060",
+    "Bilirubin_direct->Resp +0.059",
+    "AST->Resp +0.059",
+    "TroponinI->Resp +0.059",
+    "Bilirubin_total->Resp +0.059",
+    "PaCO2->Resp +0.059",
+    "Lactate->Resp +0.059",
+    "Alkalinephos->Resp +0.059"
+   ],
+   "L2_pre_onset_entropy": 0.8915414214134216,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.7984625668449198,
+   "L2_non_septic_entropy": 0.8873088955879211,
+   "L2_non_septic_spearman_recv_vs_observed": 0.7824197860962567,
+   "L2_prior": {
+    "prior_mass": 0.1795840710401535,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.30000001192092896,
+    "top20_edges": [
+     "Fibrinogen->Resp",
+     "AST->Resp",
+     "Magnesium->Resp",
+     "Bilirubin_direct->Resp",
+     "BUN->Resp",
+     "HCO3->Resp",
+     "Lactate->Resp",
+     "Platelets->Resp",
+     "Creatinine->Resp",
+     "SaO2->Resp"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "TroponinI->Resp -0.036",
+    "Lactate->Resp -0.036",
+    "Bilirubin_total->Resp -0.035",
+    "Alkalinephos->Resp -0.035",
+    "Bilirubin_direct->Resp -0.035",
+    "AST->Resp -0.032",
+    "SaO2->Resp -0.032",
+    "PTT->Resp -0.032"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 1,
+   "snapshot": "vitals",
+   "epoch": 28,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.7129473804659678,
+   "auroc_graph_ablated": 0.7159172415910334,
+   "auprc": 0.4040261324315053,
+   "auprc_graph_ablated": 0.39957914456818044,
+   "vitals_mae_norm": 0.5405473113059998,
+   "vitals_mae_norm_graph_ablated": 0.5942440629005432,
+   "L1_pre_onset_entropy": 0.8289473056793213,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.795120320855615,
+   "L1_non_septic_entropy": 0.849815845489502,
+   "L1_non_septic_spearman_recv_vs_observed": 0.8252005347593584,
+   "L1_prior": {
+    "prior_mass": 0.17960341274738312,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "BUN->MAP",
+     "Calcium->MAP",
+     "PTT->MAP",
+     "Lactate->MAP",
+     "TroponinI->MAP",
+     "Alkalinephos->MAP",
+     "Bilirubin_total->MAP",
+     "Potassium->MAP",
+     "pH->MAP",
+     "Temp->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "Fibrinogen->Resp +0.055",
+    "PaCO2->Resp +0.055",
+    "Bilirubin_direct->Resp +0.054",
+    "AST->Resp +0.054",
+    "SaO2->Resp +0.054",
+    "BaseExcess->Resp +0.054",
+    "Lactate->Resp +0.054",
+    "Hct->Resp +0.054"
+   ],
+   "L2_pre_onset_entropy": 0.8729076981544495,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.7891042780748664,
+   "L2_non_septic_entropy": 0.8695552945137024,
+   "L2_non_septic_spearman_recv_vs_observed": 0.7797459893048129,
+   "L2_prior": {
+    "prior_mass": 0.1802961826324463,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.30000001192092896,
+    "top20_edges": [
+     "Fibrinogen->Resp",
+     "AST->Resp",
+     "BUN->Resp",
+     "Magnesium->Resp",
+     "HCO3->Resp",
+     "Platelets->Resp",
+     "Lactate->Resp",
+     "Calcium->Resp",
+     "Bilirubin_direct->Resp",
+     "Creatinine->Resp"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "TroponinI->Resp -0.034",
+    "Bilirubin_direct->Resp -0.033",
+    "Bilirubin_total->Resp -0.032",
+    "Lactate->Resp -0.032",
+    "Alkalinephos->Resp -0.032",
+    "Fibrinogen->Resp -0.030",
+    "AST->Resp -0.030",
+    "SaO2->Resp -0.029"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 2,
+   "snapshot": "risk",
+   "epoch": 8,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.7320814657594399,
+   "auroc_graph_ablated": 0.7327861085993056,
+   "auprc": 0.39240419054315456,
+   "auprc_graph_ablated": 0.3807408208269125,
+   "vitals_mae_norm": 0.5558313727378845,
+   "vitals_mae_norm_graph_ablated": 0.5876047611236572,
+   "L1_pre_onset_entropy": 0.8862887620925903,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.8071524064171124,
+   "L1_non_septic_entropy": 0.895160973072052,
+   "L1_non_septic_spearman_recv_vs_observed": 0.8158422459893049,
+   "L1_prior": {
+    "prior_mass": 0.16713108122348785,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "Lactate->MAP",
+     "TroponinI->MAP",
+     "Alkalinephos->MAP",
+     "Fibrinogen->MAP",
+     "Bilirubin_total->MAP",
+     "Bilirubin_direct->MAP",
+     "AST->MAP",
+     "Calcium->MAP",
+     "Phosphate->MAP",
+     "WBC->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "SBP->Resp +0.027",
+    "O2Sat->Resp +0.027",
+    "DBP->Resp +0.027",
+    "Hgb->Resp +0.027",
+    "Glucose->Resp +0.026",
+    "Potassium->Resp +0.026",
+    "Hct->Resp +0.026",
+    "Temp->Resp +0.026"
+   ],
+   "L2_pre_onset_entropy": 0.8848721981048584,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.9084224598930483,
+   "L2_non_septic_entropy": 0.8864235281944275,
+   "L2_non_septic_spearman_recv_vs_observed": 0.9258021390374331,
+   "L2_prior": {
+    "prior_mass": 0.16846825182437897,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "BUN->MAP",
+     "PTT->MAP",
+     "Creatinine->MAP",
+     "Lactate->MAP",
+     "AST->MAP",
+     "Potassium->MAP",
+     "Bilirubin_total->MAP",
+     "Phosphate->MAP",
+     "Glucose->MAP",
+     "Calcium->MAP"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "DBP->DBP +0.010",
+    "BaseExcess->FiO2 +0.010",
+    "Lactate->FiO2 +0.010",
+    "TroponinI->FiO2 +0.010",
+    "Bilirubin_total->FiO2 +0.010",
+    "Alkalinephos->FiO2 +0.010",
+    "Bilirubin_direct->FiO2 +0.010",
+    "AST->FiO2 +0.010"
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "seed": 2,
+   "snapshot": "vitals",
+   "epoch": 15,
+   "split": "test_A",
+   "graph": "learned",
+   "edges": 1089,
+   "auroc": 0.732997751468941,
+   "auroc_graph_ablated": 0.7295572175335187,
+   "auprc": 0.4133194400534054,
+   "auprc_graph_ablated": 0.4033831854363847,
+   "vitals_mae_norm": 0.5470651984214783,
+   "vitals_mae_norm_graph_ablated": 0.580552339553833,
+   "L1_pre_onset_entropy": 0.8882396221160889,
+   "L1_pre_onset_spearman_recv_vs_observed": 0.8064839572192514,
+   "L1_non_septic_entropy": 0.8866552710533142,
+   "L1_non_septic_spearman_recv_vs_observed": 0.8125000000000001,
+   "L1_prior": {
+    "prior_mass": 0.16702158749103546,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.10000000149011612,
+    "top20_edges": [
+     "TroponinI->MAP",
+     "Lactate->MAP",
+     "AST->MAP",
+     "Alkalinephos->MAP",
+     "Calcium->MAP",
+     "Fibrinogen->MAP",
+     "Bilirubin_direct->MAP",
+     "Bilirubin_total->MAP",
+     "Creatinine->MAP",
+     "Phosphate->MAP"
+    ]
+   },
+   "L1_top_changes_pre_onset": [
+    "Hgb->Resp +0.023",
+    "Hct->Resp +0.023",
+    "Potassium->Resp +0.023",
+    "Magnesium->Resp +0.023",
+    "PTT->Resp +0.023",
+    "Glucose->Resp +0.023",
+    "Phosphate->Resp +0.023",
+    "Calcium->Resp +0.023"
+   ],
+   "L2_pre_onset_entropy": 0.8450710773468018,
+   "L2_pre_onset_spearman_recv_vs_observed": 0.911764705882353,
+   "L2_non_septic_entropy": 0.8444188833236694,
+   "L2_non_septic_spearman_recv_vs_observed": 0.7730614973262033,
+   "L2_prior": {
+    "prior_mass": 0.171499103307724,
+    "prior_mass_uniform": 0.1856060606060606,
+    "top20_precision": 0.05000000074505806,
+    "top20_edges": [
+     "Creatinine->MAP",
+     "BUN->MAP",
+     "Temp->MAP",
+     "Potassium->MAP",
+     "Calcium->MAP",
+     "WBC->MAP",
+     "PTT->MAP",
+     "FiO2->MAP",
+     "HCO3->MAP",
+     "Phosphate->MAP"
+    ]
+   },
+   "L2_top_changes_pre_onset": [
+    "TroponinI->Resp -0.019",
+    "Bilirubin_direct->Resp -0.019",
+    "Fibrinogen->Resp -0.019",
+    "Lactate->Resp -0.019",
+    "Bilirubin_total->Resp -0.019",
+    "AST->Resp -0.019",
+    "Alkalinephos->Resp -0.018",
+    "Platelets->Resp -0.018"
+   ]
+  }
+ ],
+ "seed_stability": [
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.9994851230247955,
+    0.9969441547392005
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9995382172891635,
+    0.9986276373595266
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "risk",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.999436482828515,
+    0.9970204500448012
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.9993415291879404,
+    0.9960619833433366
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9991911545310116,
+    0.9977284917539356
+   ]
+  },
+  {
+   "experiment": "gat_clinical_prior",
+   "snapshot": "vitals",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9993659490040228,
+    0.997161805767841
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.9997726913151173,
+    0.9997606221334614
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9996212905205917,
+    0.9996114000164267
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "risk",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9995621549886959,
+    0.999660264640151
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.9997091984282398,
+    0.9997833772094774
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9994905007067736,
+    0.999462800378675
+   ]
+  },
+  {
+   "experiment": "gat_correlation",
+   "snapshot": "vitals",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.9995490483415683,
+    0.999538777433397
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "risk",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_none",
+   "snapshot": "vitals",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    -0.027364752831906463,
+    -0.029856261018140137
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    -0.07201318448473025,
+    -0.06988880452258539
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "risk",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    -0.026208091180313642,
+    -0.026310490427243743
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    -0.02724543477410618,
+    -0.030537467521035224
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    -0.0717627927317143,
+    -0.07031970791063545
+   ]
+  },
+  {
+   "experiment": "gat_random",
+   "snapshot": "vitals",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    -0.02605054791131352,
+    -0.026411571181381738
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.8465314024351719,
+    0.7338214011945491
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "risk",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.7874089032025064,
+    0.7534259833639843
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "risk",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.8706874972740765,
+    0.804794741525384
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    1
+   ],
+   "spearman_per_layer": [
+    0.8555482581195833,
+    0.7451337036066508
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "vitals",
+   "seeds": [
+    0,
+    2
+   ],
+   "spearman_per_layer": [
+    0.817551085335367,
+    0.699074150773108
+   ]
+  },
+  {
+   "experiment": "gat_transformer",
+   "snapshot": "vitals",
+   "seeds": [
+    1,
+    2
+   ],
+   "spearman_per_layer": [
+    0.8890029825169963,
+    0.7712546116511779
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "experiment": "gatv2",
+  "seed": 1,
+  "config_file": "configs/experiments/gatv2.yaml",
+  "overrides": [
+    "paths.results_dir=results/pre_onset"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gatv2.yaml --seed 1 --name gatv2 --override paths.results_dir=results/pre_onset",
+  "started_utc": "2026-12-10T15:06:51+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "pre_onset_only": true,
+  "hours_at_or_after_onset_excluded": 10365,
+  "onset_bucket_counts_train": [
+    12868,
+    6540,
+    6751,
+    117793
+  ],
+  "n_params": 167919,
+  "best_epoch": 14,
+  "epochs_run": 30,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 14,
+    "vitals": 26,
+    "onset": 22
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.04546070241171419,
+  "train_seconds": 5510.1,
+  "total_seconds": 6309.8,
+  "finished_utc": "2026-12-10T16:52:01+00:00"
+}

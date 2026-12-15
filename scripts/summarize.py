@@ -22,7 +22,7 @@ from sepsis.utils import load_json
 SPLITS = ("val", "test_A", "test_B")
 # Display order; anything else found in the results folder is appended after these.
 ORDER = ["persistence", "linear", "mlp", "grud", "informer", "autoformer", "transformer",
-         "gat_transformer", "gat_clinical_prior", "gat_correlation"]
+         "gat_transformer", "gat_clinical_prior", "gat_correlation", "gat_none", "gat_random", "gatv2"]
 
 # (column name, path in metrics.json[split], decimals)
 COLUMNS = [
@@ -30,6 +30,10 @@ COLUMNS = [
     ("AUPRC", "risk.auprc", 3),
     ("Brier", "risk.brier", 4),
     ("ECE", "risk.ece", 4),
+    ("Cal. slope", "risk.calibration_slope", 2),
+    ("Cal. intercept", "risk.calibration_intercept", 2),
+    ("ECE (val-recal.)", "risk_recalibrated.ece", 4),
+    ("Cal. slope (val-recal.)", "risk_recalibrated.calibration_slope", 2),
     ("Utility", "early_warning@max_utility.utility", 3),
     ("Detect", "early_warning@max_utility.detection_rate", 3),
     ("Warn h (median)", "early_warning@max_utility.median_warning_hours", 1),

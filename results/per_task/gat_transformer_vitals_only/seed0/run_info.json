@@ -1,0 +1,35 @@
+{
+  "experiment": "gat_transformer_vitals_only",
+  "seed": 0,
+  "config_file": "configs/experiments/gat_transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task",
+    "train.tasks=[vitals]"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_transformer.yaml --seed 0 --name gat_transformer_vitals_only --override paths.results_dir=results/per_task train.tasks=[vitals]",
+  "started_utc": "2026-12-10T05:07:54+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "onset_bucket_counts_train": [
+    15327,
+    5448,
+    5920,
+    117257
+  ],
+  "n_params": 151210,
+  "best_epoch": 11,
+  "epochs_run": 16,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "vitals": 11
+  },
+  "monitor": "val_vitals_mae",
+  "best_val_monitor": 0.4896450340747833,
+  "train_seconds": 791.7,
+  "total_seconds": 892.1,
+  "finished_utc": "2026-12-10T05:22:46+00:00"
+}

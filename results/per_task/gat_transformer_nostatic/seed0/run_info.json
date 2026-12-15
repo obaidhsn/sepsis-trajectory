@@ -1,0 +1,40 @@
+{
+  "experiment": "gat_transformer_nostatic",
+  "seed": 0,
+  "config_file": "configs/experiments/gat_transformer.yaml",
+  "overrides": [
+    "paths.results_dir=results/per_task",
+    "data.use_static=false"
+  ],
+  "command": "python scripts/train.py --config configs/experiments/gat_transformer.yaml --seed 0 --name gat_transformer_nostatic --override paths.results_dir=results/per_task data.use_static=false",
+  "started_utc": "2026-12-10T07:43:12+00:00",
+  "device": "mps",
+  "gpu": null,
+  "torch": "2.9.0",
+  "numpy": "2.2.0",
+  "python": "3.13.13",
+  "inputs_clipped_to_train_range": 211773,
+  "ablated_inputs": [
+    "s"
+  ],
+  "onset_bucket_counts_train": [
+    15327,
+    5448,
+    5920,
+    117257
+  ],
+  "n_params": 159855,
+  "best_epoch": 5,
+  "epochs_run": 22,
+  "selection": "per_task",
+  "best_epoch_per_task": {
+    "risk": 5,
+    "vitals": 17,
+    "onset": 17
+  },
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.06639354647821255,
+  "train_seconds": 1574.3,
+  "total_seconds": 1794.2,
+  "finished_utc": "2026-12-10T08:13:06+00:00"
+}

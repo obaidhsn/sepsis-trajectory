@@ -1,0 +1,21 @@
+clipped 211,773 input values outside the training range
+gat_transformer_vitals_only: 151,210 trainable parameters on mps
+onset buckets in training windows [15327, 5448, 5920, 117257] -> weights [2.35, 6.61, 6.08, 0.31]
+epoch 1: loss=0.5602 val_vitals_mae=0.5001 best[vitals] (55s)
+epoch 2: loss=0.5228 val_vitals_mae=0.5015 best[-] (51s)
+epoch 3: loss=0.5181 val_vitals_mae=0.4961 best[vitals] (50s)
+epoch 4: loss=0.5149 val_vitals_mae=0.4940 best[vitals] (49s)
+epoch 5: loss=0.5134 val_vitals_mae=0.4933 best[-] (47s)
+epoch 6: loss=0.5116 val_vitals_mae=0.4909 best[vitals] (47s)
+epoch 7: loss=0.5105 val_vitals_mae=0.4924 best[-] (48s)
+epoch 8: loss=0.5104 val_vitals_mae=0.4932 best[-] (47s)
+epoch 9: loss=0.5083 val_vitals_mae=0.4903 best[-] (47s)
+epoch 10: loss=0.5082 val_vitals_mae=0.4921 best[-] (48s)
+epoch 11: loss=0.5070 val_vitals_mae=0.4896 best[vitals] (49s)
+epoch 12: loss=0.5066 val_vitals_mae=0.4893 best[-] (47s)
+epoch 13: loss=0.5047 val_vitals_mae=0.4896 best[-] (47s)
+epoch 14: loss=0.5043 val_vitals_mae=0.4895 best[-] (48s)
+epoch 15: loss=0.5042 val_vitals_mae=0.4906 best[-] (52s)
+epoch 16: loss=0.5032 val_vitals_mae=0.4909 best[-] (55s)
+early stopping: no task improved for 5 epochs
+done in 892s -> results/per_task/gat_transformer_vitals_only/seed0

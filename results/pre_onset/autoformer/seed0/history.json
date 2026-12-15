@@ -1,0 +1,127 @@
+{
+  "selection": "per_task",
+  "monitor": "val_auprc",
+  "best_val_monitor": 0.038672973631500115,
+  "best_epoch": 4,
+  "best_epoch_per_task": {
+    "risk": 4,
+    "vitals": 4,
+    "onset": 4
+  },
+  "best_val_per_task": {
+    "risk": 0.038672973631500115,
+    "vitals": 0.519781231880188,
+    "onset": 0.24681109195127526
+  },
+  "epochs_run": 9,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.2775338407519867,
+      "train_loss_vitals": 0.6250211596488953,
+      "train_loss_risk": 1.0175880660595733,
+      "train_loss_onset": 1.269849215477017,
+      "train_seconds": 81.08696293830872,
+      "val_auprc": 0.03415736395641764,
+      "val_vitals_mae": 0.5371564626693726,
+      "val_onset_macro_f1": 0.24136227651902298,
+      "seconds": 106.22283816337585
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.1063315703220944,
+      "train_loss_vitals": 0.5540474238234769,
+      "train_loss_risk": 0.9396456875978948,
+      "train_loss_onset": 1.2252769214010153,
+      "train_seconds": 56.43595027923584,
+      "val_auprc": 0.03187258673925266,
+      "val_vitals_mae": 0.5241129398345947,
+      "val_onset_macro_f1": 0.23221217138887257,
+      "seconds": 75.78488826751709
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.020734239217443,
+      "train_loss_vitals": 0.5465342352699429,
+      "train_loss_risk": 0.8801198586900958,
+      "train_loss_onset": 1.1881602869152388,
+      "train_seconds": 64.37739491462708,
+      "val_auprc": 0.0371837123112586,
+      "val_vitals_mae": 0.5238075852394104,
+      "val_onset_macro_f1": 0.23719100758484346,
+      "seconds": 83.87050914764404
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.9467081460393767,
+      "train_loss_vitals": 0.545040250883221,
+      "train_loss_risk": 0.8246890178370433,
+      "train_loss_onset": 1.153957757390837,
+      "train_seconds": 64.73912596702576,
+      "val_auprc": 0.038672973631500115,
+      "val_vitals_mae": 0.519781231880188,
+      "val_onset_macro_f1": 0.24681109195127526,
+      "seconds": 86.49588918685913
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.8808961380438525,
+      "train_loss_vitals": 0.5460349556396105,
+      "train_loss_risk": 0.7732842709624322,
+      "train_loss_onset": 1.1231538254244924,
+      "train_seconds": 62.47916293144226,
+      "val_auprc": 0.03383838075534743,
+      "val_vitals_mae": 0.5259745717048645,
+      "val_onset_macro_f1": 0.2405202298703918,
+      "seconds": 86.16189503669739
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.8334528779475345,
+      "train_loss_vitals": 0.5461207041731948,
+      "train_loss_risk": 0.7384605332547353,
+      "train_loss_onset": 1.097743271405066,
+      "train_seconds": 60.588675022125244,
+      "val_auprc": 0.03691673055539572,
+      "val_vitals_mae": 0.5210897326469421,
+      "val_onset_macro_f1": 0.22058618764206162,
+      "seconds": 85.31105494499207
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.779716005333787,
+      "train_loss_vitals": 0.5466525465726428,
+      "train_loss_risk": 0.6997642252944926,
+      "train_loss_onset": 1.066598477732013,
+      "train_seconds": 60.11403703689575,
+      "val_auprc": 0.03813577177634977,
+      "val_vitals_mae": 0.5210527777671814,
+      "val_onset_macro_f1": 0.2462504495197391,
+      "seconds": 86.66916418075562
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.7280804012003843,
+      "train_loss_vitals": 0.5480899443423134,
+      "train_loss_risk": 0.6597279522495202,
+      "train_loss_onset": 1.0405250206510297,
+      "train_seconds": 58.652587890625,
+      "val_auprc": 0.03548168947774639,
+      "val_vitals_mae": 0.521823525428772,
+      "val_onset_macro_f1": 0.22041967963134204,
+      "seconds": 84.38573718070984
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.6887926091944558,
+      "train_loss_vitals": 0.5478675302984871,
+      "train_loss_risk": 0.6314076470545299,
+      "train_loss_onset": 1.019034863788747,
+      "train_seconds": 59.54703402519226,
+      "val_auprc": 0.03834803239497159,
+      "val_vitals_mae": 0.5309573411941528,
+      "val_onset_macro_f1": 0.23477930587932144,
+      "seconds": 85.36570310592651
+    }
+  ]
+}

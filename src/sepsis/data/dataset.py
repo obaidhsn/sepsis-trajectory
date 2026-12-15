@@ -8,6 +8,11 @@
 
 A window ending at hour t contains hours [t-L+1, t] (left-padded with zeros
 and pad=1 when the stay is shorter than L).
+
+Pre-onset protocol: if a record has `t_end` (set in scripts/train.py when
+`data.pre_onset_only` is true; t_end = t_sepsis for septic patients), windows
+only end at hours t < t_end, so no prediction is made from data at or after
+sepsis onset. Forecast targets (t+1..t+H) are still read from the full record.
 """
 
 from __future__ import annotations
@@ -47,6 +52,21 @@ def make_window(rec: dict, t: int, lookback: int, horizon: int, onset_edges=DEFA
     }
 
 
+def n_hours(rec: dict) -> int:
+    """Number of hours at which a prediction may be made (window end t < n_hours)."""
+    return int(rec.get("t_end", len(rec["label"])))
+
+
+def apply_pre_onset_cut(patients: dict) -> int:
+    """Set t_end = t_sepsis on septic records (in place). Returns the number of hours excluded."""
+    dropped = 0
+    for rec in patients.values():
+        if rec["t_sepsis"] >= 0:
+            rec["t_end"] = min(len(rec["label"]), rec["t_sepsis"])
+            dropped += len(rec["label"]) - rec["t_end"]
+    return dropped
+
+
 class SepsisWindowDataset(Dataset):
     def __init__(self, patients: dict, ids: list[str], lookback=24, horizon=6,
                  windows_per_patient=8, septic_oversample=4, seed=0,
@@ -64,7 +84,9 @@ class SepsisWindowDataset(Dataset):
         index = []
         for pid in self.ids:
             rec = self.patients[pid]
-            T = len(rec["label"])
+            T = n_hours(rec)
+            if T <= 0:  # no hour before onset to predict from (prepare_data removes these patients)
+                continue
             k = self.wpp * (self.oversample if rec["t_sepsis"] >= 0 else 1)
             for t in self.rng.integers(0, T, size=k):
                 index.append((pid, int(t)))
@@ -87,7 +109,7 @@ class PatientSequenceDataset(Dataset):
         self.lookback, self.horizon = lookback, horizon
         self.onset_edges = tuple(onset_edges)
         self.index = [(k, pid, t) for k, pid in enumerate(self.ids)
-                      for t in range(len(patients[pid]["label"]))]
+                      for t in range(n_hours(patients[pid]))]
 
     def __len__(self):
         return len(self.index)
